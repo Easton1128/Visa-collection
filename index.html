@@ -68,6 +68,7 @@ select.in{padding-right:40px}
 .pi img{width:100%;height:100%;object-fit:cover}
 .pi .rb{position:absolute;top:4px;right:4px;width:22px;height:22px;background:rgba(0,0,0,0.5);color:#fff;border:none;border-radius:50%;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .pi .fb{position:absolute;bottom:4px;left:4px;background:var(--p);color:#fff;font-size:9px;padding:2px 6px;border-radius:4px;font-weight:600}
+.pi .pz{display:flex;align-items:center;justify-content:center;height:100%;font-size:11px;color:var(--ts)}
 .ht{display:flex;align-items:flex-start;gap:6px;font-size:12px;color:var(--ts);margin-top:6px;line-height:1.5}
 .ht.wa{color:#b06000;background:#fef3e8;padding:8px 12px;border-radius:8px}
 .ht.if{color:var(--p);background:var(--pl);padding:8px 12px;border-radius:8px}
@@ -110,7 +111,7 @@ select.in{padding-right:40px}
 <div class="tst" id="at"><span>💾</span>已自动保存草稿</div>
 <div class="hd"><div class="hd-c"><h1>🌍 签证资料收集系统</h1><p>请选择签证类型并填写资料，我们将协助您完成申请</p><div class="badge"><span id="mi" class="md md-of">离线模式</span><span>🔒</span>信息加密传输，仅用于签证申请</div></div></div>
 <div class="bd">
-<div class="wt" id="wt"><span>💡</span><span>微信内可直接填写并自动发邮件；证件照片请填完后直接在微信里发给顾问即可，无需下载压缩包</span></div>
+<div class="wt" id="wt"><span>💡</span><span>微信里可以直接填写、拍照上传，提交后资料和照片会直接传给顾问，不用下载压缩包</span></div>
 <div class="pg" id="pb"><div class="pg-h"><span class="pg-t">填写进度</span><span class="pg-x" id="px">1 / 4</span></div><div class="pg-b"><div class="pg-f" id="pf"></div></div><div style="font-size:11px;color:var(--ts);margin-top:8px;line-height:1.5">📷 能拍照看清楚的信息，直接上传证件照片即可，不用再手动抄写一遍；标 <span style="color:var(--d)">*</span> 的是文字类必填项，如果暂时没有或不确定，也可以先跳过继续填写，不影响先提交，我们后续会联系您补充。</div></div>
 <div class="ht wa hd2" id="missingReminder"><span>💡</span><span id="missingReminderText"></span></div>
 <form id="vf" onsubmit="return false">
@@ -245,6 +246,16 @@ select.in{padding-right:40px}
 <div class="fg"><label>签证类别<span class="rq">*</span></label><div class="sw"><select class="in" id="uk"><option value="standard">普通访客签证（旅游/探亲）</option><option value="student">学生签证</option><option value="work">工作签证</option><option value="business">商务访客</option></select></div></div>
 <div class="fg"><label>CAS 号码（学生签必填）<span class="op">选填</span></label><input type="text" class="in" id="ca2" placeholder="学校发放的CAS号码"></div>
 <div class="fg"><label>肺结核检测证书<span class="op">选填</span></label><div class="uz"><div class="ui">🏥</div><div class="ut">上传TB检测证书</div><div class="uh">停留超过6个月需提供</div><div class="ubg"><label class="ubtn" for="p7c">📷 拍照</label><label class="ubtn ubtn2" for="p7l">🖼️ 相册/文件</label></div><input type="file" id="p7c" accept="image/*" capture="environment" class="hf"><input type="file" id="p7l" accept="image/*,.pdf" class="hf"></div><div class="pv hd2" id="pp7"></div></div>
+<div class="ht if"><span>📌</span><span>英国普通访客签：有的材料直接传照片/PDF，不用抄写。银行流水请从网银下载PDF原件，不要截图；证件和纸质文件平放拍、四角入镜、字迹清晰。夫妻/带孩子时，每人填一份，家庭共用的文件（结婚证、家庭簿、报税表）只传一次并备注。</span></div>
+<div class="fg"><label>出行日期与城市<span class="op">选填</span></label><textarea class="in" id="ukTrip" rows="2" placeholder="例如：2026-12-30 至 2027-01-05，伦敦。先不要订机票酒店"></textarea></div>
+<div class="fg"><label>银行流水PDF（最近3-6个月）<span class="op">选填</span></label><div class="uz"><div class="ui">🏦</div><div class="ut">银行流水PDF（最近3-6个月）</div><div class="uh">网银下载PDF原件，要带户名、IBAN和余额；一个账户一个文件</div><div class="ubg"><label class="ubtn" for="p14c">📷 拍照</label><label class="ubtn ubtn2" for="p14l">🖼️ 相册/文件</label></div><input type="file" id="p14c" accept="image/*" capture="environment" class="hf"><input type="file" id="p14l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp14"></div></div>
+<div class="fg"><label>居民登记证明 Padrón<span class="op">选填</span></label><div class="uz"><div class="ui">🏠</div><div class="ut">居民登记证明 Padrón</div><div class="uh">要有邮编，近3个月内开具</div><div class="ubg"><label class="ubtn" for="p15c">📷 拍照</label><label class="ubtn ubtn2" for="p15l">🖼️ 相册/文件</label></div><input type="file" id="p15c" accept="image/*" capture="environment" class="hf"><input type="file" id="p15l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp15"></div></div>
+<div class="fg"><label>报税表 Modelo 100 / 自雇税表<span class="op">选填</span></label><div class="uz"><div class="ui">🧾</div><div class="ut">报税表 Modelo 100 / 自雇税表</div><div class="uh">最近一年；夫妻各一份；自雇加传 Alta 或 Modelo 036/037</div><div class="ubg"><label class="ubtn" for="p16c">📷 拍照</label><label class="ubtn ubtn2" for="p16l">🖼️ 相册/文件</label></div><input type="file" id="p16c" accept="image/*" capture="environment" class="hf"><input type="file" id="p16l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp16"></div></div>
+<div class="fg"><label>结婚证、家庭簿、孩子出生证<span class="op">选填</span></label><div class="uz"><div class="ui">👨‍👩‍👧</div><div class="ut">结婚证、家庭簿、孩子出生证</div><div class="uh">结婚证全本含盖章页；家庭簿所有有字页；孩子要出生证（literal）</div><div class="ubg"><label class="ubtn" for="p17c">📷 拍照</label><label class="ubtn ubtn2" for="p17l">🖼️ 相册/文件</label></div><input type="file" id="p17c" accept="image/*" capture="environment" class="hf"><input type="file" id="p17l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp17"></div></div>
+<div class="fg"><label>孩子在读证明<span class="op">选填</span></label><div class="uz"><div class="ui">🎓</div><div class="ut">孩子在读证明</div><div class="uh">学校邮件转发或PDF，要有姓名、年级、日期</div><div class="ubg"><label class="ubtn" for="p18c">📷 拍照</label><label class="ubtn ubtn2" for="p18l">🖼️ 相册/文件</label></div><input type="file" id="p18c" accept="image/*" capture="environment" class="hf"><input type="file" id="p18l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp18"></div></div>
+<div class="fg"><label>首次取得西班牙长期居留的年份<span class="op">选填</span></label><textarea class="in" id="ukFirstRes" rows="1" placeholder="夫妻填大概年份；孩子西班牙出生则填出生日期"></textarea></div>
+<div class="fg"><label>双方父母姓名、出生日期、国籍<span class="op">选填</span></label><textarea class="in" id="ukParents" rows="3" placeholder="林父：姓名 出生日期 国籍；林母：…；夫家父母：…"></textarea></div>
+<div class="fg"><label>近10年去过英国/申根？是否被拒签过<span class="op">选填</span></label><textarea class="in" id="ukHistory" rows="2" placeholder="没有就写“无”；有则写年份、国家、结果"></textarea></div>
 <div class="fg"><label>英国住宿安排<span class="op">选填</span></label><textarea class="in" id="ua" rows="2" placeholder="酒店地址、学校宿舍、或租房信息"></textarea></div></div>
 </div>
 </div>
@@ -302,7 +313,7 @@ select.in{padding-right:40px}
 </div>
 
 <div class="sc" data-s="ok">
-<div class="ca sp"><div class="si">✓</div><h2>资料提交成功！</h2><p id="sm2">您的资料已打包，请下载后发送给顾问。</p><div class="rb2"><div class="lb2">申请编号（请截图保存）</div><div class="cd" id="rn"></div></div><div id="wxNote" class="hd2" style="background:#e6f4ea;border:1px solid #34a853;border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:13px;color:#137333;line-height:1.7">✅ 文字资料已通过邮件发送给顾问。<br>📷 微信内无法下载压缩包，<b>请直接把手机相册里的证件照片发送到微信聊天窗口给顾问</b>即可，不用折腾下载。</div><div id="da" style="margin-top:20px"><button type="button" class="bt bt-p" onclick="dl()" style="width:100%;margin-bottom:12px">📥 下载资料包 (ZIP)</button><a id="dlfallback" class="hd2" style="display:block;text-align:center;padding:12px;background:#e8f0fe;color:#1a73e8;border-radius:12px;font-size:14px;font-weight:600;text-decoration:none;margin-bottom:12px" download>⬇️ 自动下载没反应？点此手动下载</a><div class="ht if"><span>💡</span><span>手机上点击后可能弹出系统「分享/存储到文件」面板，请选择保存；下载后请通过微信/邮件发送给您的签证顾问</span></div></div><div id="ea" style="margin-top:20px"><div class="ht ok" id="mailStatus"><span>✅</span><span>正在发送通知邮件…</span></div></div></div>
+<div class="ca sp"><div class="si" id="okIcon">⏳</div><h2 id="okTitle">正在上传资料…</h2><p id="sm2">资料和照片正在直接传给顾问，请不要关闭页面。</p><div class="rb2"><div class="lb2">申请编号（请截图保存）</div><div class="cd" id="rn"></div></div><div id="upBox" style="text-align:left;margin-bottom:16px"><div class="pg-b"><div class="pg-f" id="upBar"></div></div><div class="ht if" id="upText" style="margin-top:10px"><span>⏳</span><span>准备上传…</span></div><button type="button" class="bt bt-p hd2" id="upRetry" onclick="retryUpload()" style="width:100%;margin-top:12px">🔄 重新上传没传上的文件</button></div><div id="wxNote" class="hd2" style="background:#fef3e8;border:1px solid #f9ab00;border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:13px;color:#b06000;line-height:1.7;text-align:left">📷 重试还是传不上的话，请把<b>没传上的照片在微信里直接发给顾问，发送时勾选「原图」</b>，并告诉顾问上面的申请编号。</div><div id="da" class="hd2" style="margin-top:20px"><button type="button" class="bt bt-p" onclick="dl()" style="width:100%;margin-bottom:12px">📥 下载资料包 (ZIP) 备用</button><a id="dlfallback" class="hd2" style="display:block;text-align:center;padding:12px;background:#e8f0fe;color:#1a73e8;border-radius:12px;font-size:14px;font-weight:600;text-decoration:none;margin-bottom:12px" download>⬇️ 自动下载没反应？点此手动下载</a><div class="ht if"><span>💡</span><span>重试还是传不上时再用：下载后通过微信/邮件发给您的签证顾问</span></div></div><div id="ea" style="margin-top:20px"><div class="ht ok" id="mailStatus"><span>✅</span><span>正在发送通知邮件…</span></div></div></div>
 </div>
 <div class="bs"></div>
 </form>
@@ -312,6 +323,13 @@ select.in{padding-right:40px}
 
 <script>
 const C={email:'jason0312chan@gmail.com',key:'X7T9PqnsBhSlJMJC_',sid:'service_lfxxxmz',tid:'template_contact'};let step=1, totalSteps=5, currentVisa='usa', fileMap={}, formData={};
+// 资料直传：总台 Supabase 私有桶 visa-intake。匿名只能写入，不能读、列、改、删；publishable key 本身就是公开的
+const SB={url:'https://clwiuqyflpdxlopvztcw.supabase.co',key:'sb_publishable_Cn_mPtdd5L1F0FkQFDj99Q_1ow7FAcI',bucket:'visa-intake'};
+const MAX_SIDE=2000, JPEG_Q=0.85, MAX_BYTES=30*1024*1024, KEEP_BYTES=1.5*1024*1024;
+const TYPE_EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/heic':'heic','image/heif':'heif','application/pdf':'pdf'};
+const EXT_TYPE={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',heif:'image/heif',pdf:'application/pdf'};
+let fileSeq=0, skippedFiles=[], restoredCounts={}, upTasks=[], upFolder='', uploading=false, upMailSent=false;
+const pendingPreps=new Set();
 
 function updateModeIndicator(){const on=!!(C.key&&C.sid&&C.tid);const mi=document.getElementById('mi');mi.textContent=on?'自动邮件已配置':'离线模式';mi.className='md '+(on?'md-em':'md-of')}
 
@@ -415,15 +433,68 @@ document.querySelectorAll('input[name="et"]').forEach(r=>{r.addEventListener('ch
 
 function initUpload(camId, libId, previewId, key){const preview=document.getElementById(previewId);const cam=document.getElementById(camId);const lib=document.getElementById(libId);if(cam)cam.addEventListener('change',function(){handleFiles(this.files, preview, key);this.value=''});if(lib)lib.addEventListener('change',function(){handleFiles(this.files, preview, key);this.value=''})}
 
-function handleFiles(files, preview, id){if(!files.length)return;preview.classList.remove('hd2');if(!fileMap[id])fileMap[id]=[];Array.from(files).forEach(file=>{fileMap[id].push(file);const div=document.createElement('div');div.className='pi';if(file.type.startsWith('image/')){const reader=new FileReader();reader.onload=e=>{div.innerHTML=`<img src="${e.target.result}"><button type="button" class="rb" onclick="removeFile(this,'${id}','${file.name}')">×</button>`};reader.readAsDataURL(file)}else{div.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:24px">📄</div><span class="fb">PDF</span><button type="button" class="rb" onclick="removeFile(this,'${id}','${file.name}')">×</button>`}preview.appendChild(div)});autoSave()}
+// 每个文件一个唯一编号 uid（iOS 拍照都叫 image.jpg，不能按文件名删）；选完立刻压缩，先占位保证顺序
+function handleFiles(files, preview, key){
+  if(!files.length)return;
+  preview.classList.remove('hd2');
+  if(!fileMap[key])fileMap[key]=[];
+  Array.from(files).forEach(file=>{
+    const entry={uid:++fileSeq, origName:file.name};
+    fileMap[key].push(entry);
+    const div=document.createElement('div');div.className='pi';div.innerHTML='<div class="pz">处理中…</div>';
+    preview.appendChild(div);
+    const p=prepareFile(file).then(r=>{
+      Object.assign(entry,r);
+      const rm=`<button type="button" class="rb" onclick="removeFile(this,'${key}',${entry.uid})">×</button>`;
+      if(entry.type==='application/pdf'){div.innerHTML=`<div class="pz" style="font-size:24px">📄</div><span class="fb">PDF</span>${rm}`}
+      else{div.innerHTML=`<img alt="">${rm}`;const img=div.querySelector('img');img.onerror=()=>{img.outerHTML='<div class="pz" style="font-size:24px">🖼️</div>'};img.src=URL.createObjectURL(entry.blob)}
+    }).catch(err=>{
+      fileMap[key]=fileMap[key].filter(f=>f.uid!==entry.uid);
+      div.remove();if(!preview.children.length)preview.classList.add('hd2');
+      skippedFiles.push({key,label:DOC_LABELS[key]||key,reason:err.message});
+      alert(err.message);
+    }).finally(()=>{pendingPreps.delete(p);autoSave()});
+    pendingPreps.add(p);
+  });
+}
 
-function removeFile(btn, id, fileName){btn.closest('.pi').remove();if(fileMap[id])fileMap[id]=fileMap[id].filter(f=>f.name!==fileName);const preview=btn.closest('.pv');if(!preview.children.length)preview.classList.add('hd2')}
+function removeFile(btn, key, uid){const item=btn.closest('.pi'), preview=btn.closest('.pv');const img=item.querySelector('img');if(img&&img.src.startsWith('blob:'))URL.revokeObjectURL(img.src);item.remove();if(fileMap[key])fileMap[key]=fileMap[key].filter(f=>f.uid!==uid);if(!preview.children.length)preview.classList.add('hd2');autoSave()}
 
-initUpload('p1c','p1l','pp1','p1');initUpload('p2c','p2l','pp2','p2');initUpload('p3c','p3l','pp3','p3');initUpload('p4c','p4l','pp4','p4');initUpload('p6c','p6l','pp6','p6');initUpload('p7c','p7l','pp7','p7');initUpload('p8c','p8l','pp8','p8');initUpload('p9c','p9l','pp9','p9');initUpload('p11c','p11l','pp11','p11');initUpload('p12c','p12l','pp12','p12');initUpload('p13c','p13l','pp13','p13');
+// 图片压到长边 2000px、JPEG 0.85；已经够小的 JPG/PNG、解码失败的图片（如电脑上的 HEIC）传原图；PDF 原样；超过 30MB 或格式不收的请客户微信另发
+async function prepareFile(file){
+  const ext=(file.name.split('.').pop()||'').toLowerCase();
+  const type=TYPE_EXT[file.type]?file.type:(EXT_TYPE[ext]||file.type||'');
+  if(type!=='application/pdf'){
+    try{const small=await shrinkImage(file,type);if(small)return small}catch(e){console.warn('图片压缩失败，改传原图：',file.name,e)}
+  }
+  if(!TYPE_EXT[type])throw new Error(`「${file.name}」这种格式网页传不上去，请在微信里单独发给顾问（勾选原图）`);
+  if(file.size>MAX_BYTES)throw new Error(`「${file.name}」超过 30MB，网页传不上去，请在微信里单独发给顾问`);
+  return {blob:file, ext:TYPE_EXT[type], type};
+}
+function loadImage(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>res({img,url});img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('图片无法解码'))};img.src=url})}
+async function shrinkImage(file,type){
+  const {img,url}=await loadImage(file);
+  try{
+    const w=img.naturalWidth, h=img.naturalHeight;if(!w||!h)return null;
+    const long=Math.max(w,h);
+    if((type==='image/jpeg'||type==='image/png')&&long<=MAX_SIDE&&file.size<=KEEP_BYTES)return null;
+    const s=Math.min(1,MAX_SIDE/long), cw=Math.round(w*s), ch=Math.round(h*s);
+    const c=document.createElement('canvas');c.width=cw;c.height=ch;
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);g.drawImage(img,0,0,cw,ch);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',JPEG_Q));
+    if(!blob||(s===1&&TYPE_EXT[type]&&blob.size>=file.size))return null;
+    return {blob, ext:'jpg', type:'image/jpeg'};
+  }finally{URL.revokeObjectURL(url)}
+}
 
-function autoSave(){try{const data={visa:currentVisa, step:step};document.querySelectorAll('#vf input,#vf textarea,#vf select').forEach(el=>{if(el.type==='radio'){if(el.checked) data[el.name]=el.value}else if(el.type==='checkbox') data[el.id]=el.checked;else data[el.name||el.id]=el.value});localStorage.setItem('vc_d',JSON.stringify(data));localStorage.setItem('vc_t',new Date().toISOString());const toast=document.getElementById('at');toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2000)}catch(err){console.error('autoSave error:',err)}}
+initUpload('p1c','p1l','pp1','p1');initUpload('p2c','p2l','pp2','p2');initUpload('p3c','p3l','pp3','p3');initUpload('p4c','p4l','pp4','p4');initUpload('p6c','p6l','pp6','p6');initUpload('p7c','p7l','pp7','p7');initUpload('p8c','p8l','pp8','p8');initUpload('p9c','p9l','pp9','p9');initUpload('p11c','p11l','pp11','p11');initUpload('p12c','p12l','pp12','p12');initUpload('p13c','p13l','pp13','p13');initUpload('p14c','p14l','pp14','p14');initUpload('p15c','p15l','pp15','p15');initUpload('p16c','p16l','pp16','p16');initUpload('p17c','p17l','pp17','p17');initUpload('p18c','p18l','pp18','p18');
 
-function loadDraft(){try{const draft=localStorage.getItem('vc_d');if(!draft)return;const data=JSON.parse(draft);const time=localStorage.getItem('vc_t');if(time&&(new Date()-new Date(time))/(1000*60*60*24)>7){localStorage.removeItem('vc_d');localStorage.removeItem('vc_t');return}if(confirm('检测到未提交的草稿，是否恢复？')){if(data.visa){currentVisa=data.visa;document.querySelectorAll('.vo').forEach(o=>{const val=o.querySelector('input').value===currentVisa;o.classList.toggle('on',val);o.querySelector('input').checked=val});updateVisa()}Object.keys(data).forEach(k=>{const el=document.querySelector(`[name="${k}"],#${k}`);if(el){if(el.type==='radio'){const radio=document.querySelector(`[name="${k}"][value="${data[k]}"]`);if(radio){radio.checked=true;radio.dispatchEvent(new Event('change'))}}else if(el.type==='checkbox')el.checked=data[k];else el.value=data[k]}});if(data.step){step=data.step;document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));document.querySelector(`.sc[data-s="${step}"]`).classList.add('on');updateProgress();updateButtons()}}}catch(e){console.error('loadDraft error:',e)}}
+function autoSave(){try{const data={visa:currentVisa, step:step};document.querySelectorAll('#vf input,#vf textarea,#vf select').forEach(el=>{if(el.type==='radio'){if(el.checked) data[el.name]=el.value}else if(el.type==='checkbox') data[el.id]=el.checked;else data[el.name||el.id]=el.value});localStorage.setItem('vc_d',JSON.stringify(data));localStorage.setItem('vc_t',new Date().toISOString());localStorage.setItem('vc_f',JSON.stringify(fileCounts()));const toast=document.getElementById('at');toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2000)}catch(err){console.error('autoSave error:',err)}}
+
+// 草稿只存文字；照片存不进 localStorage，只记每栏张数，恢复时提示重传（还没重传的栏保留原张数）
+function fileCounts(){const c={...restoredCounts};Object.keys(fileMap).forEach(k=>{if(fileMap[k].length)c[k]=fileMap[k].length});return c}
+function clearDraft(){['vc_d','vc_t','vc_f'].forEach(k=>localStorage.removeItem(k))}
+function loadDraft(){try{const draft=localStorage.getItem('vc_d');if(!draft)return;const data=JSON.parse(draft);const counts=JSON.parse(localStorage.getItem('vc_f')||'{}');const time=localStorage.getItem('vc_t');if(time&&(new Date()-new Date(time))/(1000*60*60*24)>7){clearDraft();return}if(confirm('检测到未提交的草稿，是否恢复？')){restoredCounts=counts;if(data.visa){currentVisa=data.visa;document.querySelectorAll('.vo').forEach(o=>{const val=o.querySelector('input').value===currentVisa;o.classList.toggle('on',val);o.querySelector('input').checked=val});updateVisa()}Object.keys(data).forEach(k=>{const el=document.querySelector(`[name="${k}"],#${k}`);if(el){if(el.type==='radio'){const radio=document.querySelector(`[name="${k}"][value="${data[k]}"]`);if(radio){radio.checked=true;radio.dispatchEvent(new Event('change'))}}else if(el.type==='checkbox')el.checked=data[k];else el.value=data[k]}});if(data.step){step=data.step;document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));document.querySelector(`.sc[data-s="${step}"]`).classList.add('on');updateProgress();updateButtons();if(step===5)renderPreview()}const lost=Object.entries(counts).filter(([,n])=>n>0).map(([k,n])=>`${(DOC_LABELS[k]||k).replace(/^\d+_/,'')}（${n} 个）`);if(lost.length)alert('草稿只保存了文字，以下栏目的照片/文件需要重新上传：\n'+lost.join('\n'))}}catch(e){console.error('loadDraft error:',e)}}
 
 document.querySelectorAll('input,textarea,select').forEach(el=>{el.addEventListener('input',debounce(autoSave,1000));el.addEventListener('change',autoSave)});
 function debounce(fn,delay){let timer;return(...args)=>{clearTimeout(timer);timer=setTimeout(()=>fn(...args),delay)}}
@@ -458,7 +529,7 @@ function collectFormData(){
     inviteLetter:document.querySelector('input[name="inviteLetter"]:checked')?.value||'no', hostGuarantee:document.querySelector('input[name="hostGuarantee"]:checked')?.value||'yes',
     nl_funds:document.getElementById('nl_funds')?.value||'', nlInsurance:document.querySelector('input[name="nlInsurance"]:checked')?.value||'no', nlPcc:document.querySelector('input[name="nlPcc"]:checked')?.value||'no', nl_entry:document.getElementById('nl_entry')?.value||'',
     uci:document.getElementById('uc')?.value||'', canadaPurpose:document.getElementById('cp')?.value||'', canadaContact:document.getElementById('cc')?.value||'', canadaHistory:document.getElementById('ch')?.value||'',
-    ukType:document.getElementById('uk')?.value||'', cas:document.getElementById('ca2')?.value||'', ukAccommodation:document.getElementById('ua')?.value||'',
+    ukType:document.getElementById('uk')?.value||'', cas:document.getElementById('ca2')?.value||'', ukAccommodation:document.getElementById('ua')?.value||'', ukTrip:document.getElementById('ukTrip')?.value||'', ukFirstRes:document.getElementById('ukFirstRes')?.value||'', ukParents:document.getElementById('ukParents')?.value||'', ukHistory:document.getElementById('ukHistory')?.value||'',
     spouse_name:document.getElementById('spouse_name').value, spouse_dob:document.getElementById('spouse_dob').value, spouse_accompany:document.getElementById('spouse_accompany').checked,
     father_name:document.getElementById('father_name').value, father_dob:document.getElementById('father_dob').value, father_accompany:document.getElementById('father_accompany').checked,
     mother_name:document.getElementById('mother_name').value, mother_dob:document.getElementById('mother_dob').value, mother_accompany:document.getElementById('mother_accompany').checked,
@@ -480,7 +551,82 @@ function renderPreview(){
   }else box.classList.add('hd2');
 }
 
-async function submitForm(){const btn=document.getElementById('nb');btn.disabled=true;btn.innerHTML='<span>⏳</span>处理中...';const ref=currentVisa.toUpperCase()+'-'+Date.now().toString(36).toUpperCase();const missingList=computeAllMissing();formData={...collectFormData(), ref, submitted:new Date().toLocaleString('zh-CN'), missingList};document.querySelectorAll('.sc').forEach(e=>e.classList.remove('on'));document.querySelector('.sc[data-s="ok"]').classList.add('on');document.getElementById('rn').textContent=ref;document.getElementById('bb').style.display='none';document.getElementById('pb').style.display='none';document.getElementById('px').textContent='完成';document.getElementById('pf').style.width='100%';const isWX=/MicroMessenger/i.test(navigator.userAgent);let sm2Text=isWX?'您的资料已提交，文字信息将自动发邮件给顾问。':'您的资料已打包完成，请下载后发送给顾问（图片资料需通过下载的ZIP发送，邮件仅发送文字摘要）。';if(missingList.length)sm2Text+=' 还有部分信息/材料未完善，我们会尽快联系您补充，不影响先提交。';document.getElementById('sm2').textContent=sm2Text;document.getElementById('wxNote').classList.toggle('hd2',!isWX);document.getElementById('da').classList.remove('hd2');localStorage.removeItem('vc_d');localStorage.removeItem('vc_t');if(navigator.vibrate)navigator.vibrate([100,50,100]);sendNotifyEmail()}
+async function submitForm(){
+  const btn=document.getElementById('nb');btn.disabled=true;btn.innerHTML='<span>⏳</span>处理中...';
+  if(pendingPreps.size){btn.innerHTML='<span>⏳</span>照片处理中...';await Promise.all([...pendingPreps])}
+  const ref=currentVisa.toUpperCase()+'-'+Date.now().toString(36).toUpperCase();const missingList=computeAllMissing();
+  formData={...collectFormData(), ref, submitted:new Date().toLocaleString('zh-CN'), missingList, skippedFiles:skippedFiles.map(f=>f.label)};
+  document.querySelectorAll('.sc').forEach(e=>e.classList.remove('on'));document.querySelector('.sc[data-s="ok"]').classList.add('on');document.getElementById('rn').textContent=ref;document.getElementById('bb').style.display='none';document.getElementById('pb').style.display='none';document.getElementById('px').textContent='完成';document.getElementById('pf').style.width='100%';
+  upFolder=`${ref}-${randomTag()}`;upTasks=buildUploadTasks(upFolder);
+  await runUploads();
+}
+
+function randomTag(){try{return Array.from(crypto.getRandomValues(new Uint8Array(5)),b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return Math.random().toString(36).slice(2,12)}}
+function shortLabel(key){return (DOC_LABELS[key]||key).replace(/^\d+_/,'')}
+
+// 云端文件名只用 ASCII：p1_1.jpg…；form.json 最后传，里面带完整清单（中文栏名、大小），拉取脚本按它还原目录并核对
+function buildUploadTasks(folder){
+  const tasks=[], files=[];
+  Object.entries(fileMap).forEach(([key,list])=>list.forEach((e,i)=>{if(!e.blob)return;const name=`${key}_${i+1}.${e.ext}`;tasks.push({name,body:e.blob,type:e.type,label:`${shortLabel(key)}第${i+1}个`});files.push({key,label:DOC_LABELS[key]||key,index:i+1,name,size:e.blob.size,type:e.type,origName:e.origName})}));
+  const txt=new Blob([buildSummaryText()],{type:'text/plain'}), html=new Blob([buildReportHTML()],{type:'text/html'});
+  tasks.push({name:'summary.txt',body:txt,type:'text/plain;charset=utf-8',label:'文字资料'},{name:'report.html',body:html,type:'text/html;charset=utf-8',label:'文字资料'});
+  files.push({name:'summary.txt',size:txt.size},{name:'report.html',size:html.size});
+  const manifest={version:1,ref:formData.ref,folder,submitted:formData.submitted,submittedAt:new Date().toISOString(),visa:formData.visa,name:formData.name,skippedFiles:formData.skippedFiles,files,form:formData};
+  tasks.push({name:'form.json',body:new Blob([JSON.stringify(manifest,null,1)],{type:'application/json'}),type:'application/json',label:'文字资料',last:true});
+  return tasks;
+}
+
+async function putObject(t){
+  const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),180000);
+  try{
+    const r=await fetch(`${SB.url}/storage/v1/object/${SB.bucket}/${upFolder}/${t.name}`,{method:'POST',headers:{apikey:SB.key,'Content-Type':t.type},body:t.body,signal:ctl.signal});
+    if(r.ok)return;
+    const msg=await r.text().catch(()=>'');
+    if(/KeyAlreadyExists|Duplicate/.test(msg))return; // 上次其实已传成功、只是没收到回应：算成功
+    let m='';try{m=JSON.parse(msg).message||''}catch(e){m=msg}
+    throw new Error(`HTTP ${r.status}${m?' '+String(m).slice(0,60):''}`);
+  }finally{clearTimeout(timer)}
+}
+async function putWithRetry(t){for(let a=0;a<3;a++){try{await putObject(t);t.done=true;t.err='';return}catch(e){t.err=(e&&e.name==='AbortError')?'超时':((e&&e.message)||String(e));if(a<2)await new Promise(r=>setTimeout(r,2000*(a+1)))}}}
+
+async function runUploads(){
+  uploading=true;showUploadState();
+  const todo=upTasks.filter(t=>!t.done&&!t.last);let i=0;
+  const worker=async()=>{while(i<todo.length){const t=todo[i++];await putWithRetry(t);showUploadState()}};
+  await Promise.all([worker(),worker()]);
+  const last=upTasks.find(t=>t.last);if(last&&!last.done)await putWithRetry(last);
+  uploading=false;showUploadState();
+  const failed=upTasks.filter(t=>!t.done);
+  if(!failed.length){clearDraft();if(navigator.vibrate)navigator.vibrate([100,50,100])}
+  if(!upMailSent){upMailSent=true;sendNotifyEmail(uploadResultText())}
+  else if(!failed.length)sendNotifyEmail(uploadResultText()+'（客户重试后补传完成）');
+}
+function retryUpload(){if(!uploading)runUploads()}
+window.addEventListener('beforeunload',e=>{if(uploading){e.preventDefault();e.returnValue=''}});
+
+function setHint(el,cls,icon,text){el.className=cls;el.innerHTML='<span></span><span></span>';el.children[0].textContent=icon;el.children[1].textContent=text}
+function failedLabels(){return [...new Set(upTasks.filter(t=>!t.done).map(t=>t.label))]}
+function showUploadState(){
+  const total=upTasks.length, done=upTasks.filter(t=>t.done).length, failed=uploading?0:total-done;
+  const isWX=/MicroMessenger/i.test(navigator.userAgent);
+  const icon=document.getElementById('okIcon'), title=document.getElementById('okTitle'), sm2=document.getElementById('sm2'), ut=document.getElementById('upText');
+  const miss=(formData.missingList&&formData.missingList.length)?' 还有部分信息/材料未完善，我们会尽快联系您补充，不影响先提交。':'';
+  const skip=skippedFiles.length?` 另有 ${skippedFiles.length} 个文件网页传不上，请在微信里单独发给顾问。`:'';
+  document.getElementById('upBar').style.width=(total?done/total*100:0)+'%';
+  if(uploading){title.textContent='正在上传资料…';icon.textContent='⏳';sm2.textContent='资料和照片正在直接传给顾问，请不要关闭页面。';setHint(ut,'ht if','⏳',`正在上传 ${done} / ${total}，请稍等`)}
+  else if(!failed){title.textContent='资料提交成功！';icon.textContent='✓';icon.style.background='';sm2.textContent='资料和照片已直接传给顾问，不用再下载或另外发送。'+miss+skip;setHint(ut,'ht ok','✅',`全部 ${total} 个文件已上传`)}
+  else{const lastErr=((upTasks.find(t=>!t.done)||{}).err||'').slice(0,40);title.textContent='还有文件没传上去';icon.textContent='!';icon.style.background='linear-gradient(135deg,#f9ab00,#e37400)';sm2.textContent='已传上去的部分顾问能收到；没传上的请换个网络（Wi-Fi / 手机流量）后点下面按钮重试。'+miss+skip;setHint(ut,'ht wa','⚠️',`已上传 ${done} / ${total}，没传上：${failedLabels().join('、')}（${lastErr}）`)}
+  document.getElementById('upRetry').classList.toggle('hd2',uploading||!failed);
+  document.getElementById('wxNote').classList.toggle('hd2',uploading||!failed||!isWX);
+  document.getElementById('da').classList.toggle('hd2',uploading||!failed||isWX);
+}
+function uploadResultText(){
+  const total=upTasks.length, done=upTasks.filter(t=>t.done).length;
+  let s=done===total?`全部 ${total} 个文件已上传`:`已上传 ${done}/${total}，没传上：${failedLabels().join('、')}`;
+  s+=`；云端文件夹 ${upFolder}`;
+  if(skippedFiles.length)s+=`；网页传不上、客户需微信另发：${[...new Set(skippedFiles.map(f=>shortLabel(f.key)))].join('、')}`;
+  return s;
+}
 
 function buildSummaryText(){const f=formData;const visaName={usa:'美国',es:'邀请来西班牙',canada:'加拿大',uk:'英国'}[f.visa]||f.visa;
 const maritalMap={single:'未婚',married:'已婚',divorced:'离异',widowed:'丧偶'};
@@ -489,43 +635,46 @@ let workInfo='';
 if(f.employment==='self')workInfo=`店铺/公司名称：${f.biz_name||'无'}\n地址：${f.biz_addr||'无'}　联系电话：${f.biz_contact||'无'}\n注册/开店月年：${f.biz_since||'无'}　经营范围：${({restaurant:'餐饮',retail:'零售/百货',wholesale:'批发/贸易',service:'服务业',other:'其他'})[f.biz_type]||'无'}\n月均收入：${f.biz_income||'无'}　员工数量：${f.biz_employees||'无'}`;
 else if(f.employment==='student')workInfo=`学校名称：${f.school_name||'无'}\n地址：${f.school_addr||'无'}　专业：${f.school_major||'无'}\n年级：${({y1:'大一',y2:'大二',y3:'大三',y4:'大四',grad:'研究生',phd:'博士',other:'其他'})[f.school_grade]||'无'}`;
 else workInfo=`单位名称：${f.wd_name||'无'}\n单位地址：${f.wd_addr||'无'}　单位联系人/电话：${f.wd_contact||'无'}\n入职月年：${f.wd_since||'无'}`;
-let t=`【签证资料提交通知】\n编号：${f.ref}　签证类型：${visaName}　提交时间：${f.submitted}\n${(f.missingList&&f.missingList.length)?`\n⚠️ 客户资料尚不完整，待补充：${f.missingList.join('、')}\n`:''}\n— 基础信息 —\n姓名：${f.name||'未填写'}\n电话：${f.phone}　邮箱：${f.email}\n居留类型：${({permanent:'长期居留',temporary:'临时居留',student:'学生居留',work:'工作居留',other:'其他'})[f.nieType]||'无'}\n婚姻状况：${maritalMap[f.marital]||'无'}\n\n— 职业信息 —\n就业类型：${empName}　职务/职业：${f.jobTitle||'无'}\n${workInfo}\n\n— 家庭信息 —\n配偶：${f.spouse_name||'无'} ${f.spouse_dob||''} ${f.spouse_accompany?'（同行）':''}\n父亲：${f.father_name||'无'} ${f.father_dob||''} ${f.father_accompany?'（同行）':''}\n母亲：${f.mother_name||'无'} ${f.mother_dob||''} ${f.mother_accompany?'（同行）':''}\n子女1：${f.child1_name||'无'} ${f.child1_dob||''} ${f.child1_accompany?'（同行）':''}\n子女2：${f.child2_name||'无'} ${f.child2_dob||''} ${f.child2_accompany?'（同行）':''}\n\n— 住址与背景 —\n现住址：${f.home_address}（${f.home_ownership==='own'?'自购':f.home_ownership==='rent'?'租赁':'其他'}）\n回邮地址：${f.mail_address||'同现住址'}\n曾获签证：${f.everGranted==='yes'?'是':'否'}\n拒签记录：${f.refusal==='yes'?(({'214b':'214(b) 移民倾向证明不足','221g':'221(g) 材料待补充',fraud:'材料真实性存疑',funds:'资金证明不足',other:'其他/不确定'})[f.refusalType]||'')+'；'+f.refusal_details:'无'}\n\n⚠️护照/身份证/照片等图片资料未随邮件发送，请查收客户下载并发来的ZIP资料包。`;
+let t=`【签证资料提交通知】\n编号：${f.ref}　签证类型：${visaName}　提交时间：${f.submitted}\n${(f.missingList&&f.missingList.length)?`\n⚠️ 客户资料尚不完整，待补充：${f.missingList.join('、')}\n`:''}\n— 基础信息 —\n姓名：${f.name||'未填写'}\n电话：${f.phone}　邮箱：${f.email}\n居留类型：${({permanent:'长期居留',temporary:'临时居留',student:'学生居留',work:'工作居留',other:'其他'})[f.nieType]||'无'}\n婚姻状况：${maritalMap[f.marital]||'无'}\n\n— 职业信息 —\n就业类型：${empName}　职务/职业：${f.jobTitle||'无'}\n${workInfo}\n\n— 家庭信息 —\n配偶：${f.spouse_name||'无'} ${f.spouse_dob||''} ${f.spouse_accompany?'（同行）':''}\n父亲：${f.father_name||'无'} ${f.father_dob||''} ${f.father_accompany?'（同行）':''}\n母亲：${f.mother_name||'无'} ${f.mother_dob||''} ${f.mother_accompany?'（同行）':''}\n子女1：${f.child1_name||'无'} ${f.child1_dob||''} ${f.child1_accompany?'（同行）':''}\n子女2：${f.child2_name||'无'} ${f.child2_dob||''} ${f.child2_accompany?'（同行）':''}\n\n— 住址与背景 —\n现住址：${f.home_address}（${f.home_ownership==='own'?'自购':f.home_ownership==='rent'?'租赁':'其他'}）\n回邮地址：${f.mail_address||'同现住址'}\n曾获签证：${f.everGranted==='yes'?'是':'否'}\n拒签记录：${f.refusal==='yes'?(({'214b':'214(b) 移民倾向证明不足','221g':'221(g) 材料待补充',fraud:'材料真实性存疑',funds:'资金证明不足',other:'其他/不确定'})[f.refusalType]||'')+'；'+f.refusal_details:'无'}\n\n📁 护照/身份证/照片等图片资料见同一文件夹下的「证件照片」目录。${(f.skippedFiles&&f.skippedFiles.length)?`\n⚠️ 网页传不上、客户需在微信另发：${f.skippedFiles.join('、')}`:''}`;
 if(f.visa==='es')t+=f.esType==='nonlucrative'?`\n\n— 非盈利居留（受邀人：${f.es_name}／${f.es_pinyin}，与您关系：${f.es_relation}）—\n受邀人护照：${f.es_passport}　出生日期：${f.es_dob}\n受邀人国内联系电话：${f.es_phone}　国内住址：${f.es_addr}\n受邀人职业/单位：${f.es_job}\n资金/收入证明情况：${f.nl_funds||'无'}\n是否已有符合要求的医疗保险：${f.nlInsurance==='yes'?'已购买':'还没有，需协助'}\n是否已有无犯罪记录证明：${f.nlPcc==='yes'?'已办理':'还没有，需协助'}\n计划入境时间：${f.nl_entry||'未定'}`:`\n\n— 探亲/旅游（受邀人：${f.es_name}／${f.es_pinyin}，与您关系：${f.es_relation}）—\n受邀人护照：${f.es_passport}　出生日期：${f.es_dob}\n受邀人国内联系电话：${f.es_phone}　国内住址：${f.es_addr}\n受邀人职业/单位：${f.es_job}\n入境：${f.entryDate}　离境：${f.exitDate}\n在西班牙住宿：${f.hotel}\n邀请函是否已在当地警局办理：${f.inviteLetter==='yes'?'已办理':'未办理，需协助'}\n受邀人保险单号：${f.insurance||'无'}\n近5年申根/欧洲签证记录：${f.history||'无'}\n您本人是否愿意提供财力担保：${f.hostGuarantee==='yes'?'可以':'暂不确定'}`;
 if(f.visa==='canada')t+=`\n\n— 加拿大补充 —\nUCI：${f.uci||'无'}　目的：${f.canadaPurpose}\n联系人：${f.canadaContact||'无'}`;
-if(f.visa==='uk')t+=`\n\n— 英国补充 —\n类别：${f.ukType}　CAS：${f.cas||'无'}\n住宿：${f.ukAccommodation||'无'}`;
+if(f.visa==='uk')t+=`\n\n— 英国补充 —\n类别：${f.ukType}　CAS：${f.cas||'无'}\n住宿：${f.ukAccommodation||'无'}
+出行：${f.ukTrip||'无'}
+首次长期居留：${f.ukFirstRes||'无'}
+父母信息：${f.ukParents||'无'}
+英国/申根历史与拒签：${f.ukHistory||'无'}`;
 return t}
 
-async function sendNotifyEmail(){
+// 邮件只发编号、姓名、签证类型、缺件、上传结果；护照号、电话等完整资料只在私有桶里
+async function sendNotifyEmail(result){
   const statusEl=document.getElementById('mailStatus');
   if(!(C.key && C.sid && C.tid)){statusEl.parentElement.classList.add('hd2');return}
   statusEl.parentElement.classList.remove('hd2');
-  statusEl.className='ht ok';statusEl.innerHTML='<span>⏳</span><span>正在发送通知邮件…</span>';
+  setHint(statusEl,'ht ok','⏳','正在发送通知邮件…');
   try{
     if(typeof emailjs==='undefined') throw new Error('EmailJS SDK 未加载成功（请检查网络或CDN是否可访问）');
     emailjs.init({publicKey:C.key});
-    const summary=buildSummaryText();
+    const visaName={usa:'美国',es:'邀请来西班牙',canada:'加拿大',uk:'英国'}[formData.visa]||formData.visa;
+    const miss=(formData.missingList&&formData.missingList.length)?formData.missingList.join('、'):'无';
+    const summary=`【签证资料提交通知】\n编号：${formData.ref}\n姓名：${formData.name||'未填写'}\n签证类型：${visaName}\n提交时间：${formData.submitted}\n缺件：${miss}\n上传结果：${result}`;
     // 多别名同时发送，兼容模板里用 message/summary/time/submitted 等不同命名的情况
     const params={
       to_email:C.email||'', to_name:C.email||'',
-      ref:formData.ref, visa:formData.visa,
-      name:formData.name, pinyin:formData.pinyin, passport:formData.passport, phone:formData.phone, email:formData.email,
+      ref:formData.ref, visa:visaName, name:formData.name,
       time:formData.submitted, submitted:formData.submitted,
       message:summary, summary:summary, content:summary, body:summary,
       subject:`新签证资料提交 - ${formData.name}（${formData.ref}）`
     };
     await emailjs.send(C.sid, C.tid, params);
-    statusEl.className='ht ok';statusEl.innerHTML='<span>✅</span><span>通知邮件已自动发送到顾问邮箱（图片仍需下载ZIP另行发送）</span>';
+    setHint(statusEl,'ht ok','✅','已通知顾问');
   }catch(err){
     console.error('EmailJS send failed:', err);
     const msg=(err&&err.text)||(err&&err.message)||String(err);
-    statusEl.className='ht wa';
-    let hint=msg;
-    if(/Failed to fetch|NetworkError|TypeError/i.test(msg)) hint+='（通常是浏览器广告拦截插件、公司/校园网络拦截、或以本地文件方式打开导致跨域被拒绝——换成手机流量、无痕模式关闭插件、或把文件部署到网页服务器后重试）';
-    statusEl.innerHTML='<span>⚠️</span><span>自动发送邮件失败：'+hint+'，请下载ZIP后手动发送</span>';
+    setHint(statusEl,'ht wa','⚠️','通知邮件没发出去（'+msg+'），不影响资料上传；方便的话把申请编号发给顾问');
   }
 }
 
-const DOC_LABELS={p1:'01_护照首页',p2:'02_身份证正反面',p3:'03_签证照片',p4:'04_营业执照或税务证明',p6:'06_保险单',p7:'07_肺结核检测证书',p8:'08_非盈利居留材料',p9:'09_受邀人证件照片',p11:'11_在读证明或学生证',p12:'12_家庭成员证件照片',p13:'13_NIE居留证正反面'};
+const DOC_LABELS={p1:'01_护照首页',p2:'02_身份证正反面',p3:'03_签证照片',p4:'04_营业执照或税务证明',p6:'06_保险单',p7:'07_肺结核检测证书',p8:'08_非盈利居留材料',p9:'09_受邀人证件照片',p11:'11_在读证明或学生证',p12:'12_家庭成员证件照片',p13:'13_NIE居留证正反面',p14:'14_银行流水PDF',p15:'15_居民登记Padron',p16:'16_报税表和自雇证明',p17:'17_结婚证家庭簿出生证',p18:'18_孩子在读证明'};
 function V(x){return (x&&String(x).trim())?x:'未填写'}
 
 function buildInfoSections(f){
@@ -541,7 +690,7 @@ function buildInfoSections(f){
   let extra='';
   if(f.visa==='es')extra=f.esType==='nonlucrative'?`<h3>受邀人（实际申请人）信息</h3><table>${row('姓名',f.es_name+'／'+f.es_pinyin)}${row('护照号',f.es_passport)}${row('出生日期',f.es_dob)}${row('与邀请人关系',f.es_relation)}${row('国内联系电话',f.es_phone)}${row('国内住址',f.es_addr)}${row('职业/单位',f.es_job)}</table><h3>非盈利居留材料</h3><table>${row('资金/收入证明情况',f.nl_funds)}${row('是否已有符合要求的保险',f.nlInsurance==='yes'?'已购买':'还没有，需协助')}${row('是否已有无犯罪记录证明',f.nlPcc==='yes'?'已办理':'还没有，需协助')}${row('计划入境时间',f.nl_entry)}</table>`:`<h3>受邀人（实际申请人）信息</h3><table>${row('姓名',f.es_name+'／'+f.es_pinyin)}${row('护照号',f.es_passport)}${row('出生日期',f.es_dob)}${row('与邀请人关系',f.es_relation)}${row('国内联系电话',f.es_phone)}${row('国内住址',f.es_addr)}${row('职业/单位',f.es_job)}</table><h3>行程与邀请信息</h3><table>${row('入境日期',f.entryDate)}${row('离境日期',f.exitDate)}${row('在西班牙住宿',f.hotel)}${row('邀请函是否已办理',f.inviteLetter==='yes'?'已办理':'未办理，需协助')}${row('受邀人保险单号',f.insurance)}${row('近5年申根/欧洲签证记录',f.history)}${row('邀请人是否愿意财力担保',f.hostGuarantee==='yes'?'可以':'暂不确定')}</table>`;
   else if(f.visa==='canada')extra=`<h3>加拿大补充信息</h3><table>${row('UCI号码',f.uci)}${row('旅行目的',f.canadaPurpose)}${row('邀请人/联系人',f.canadaContact)}${row('美加旅行历史',f.canadaHistory)}</table>`;
-  else if(f.visa==='uk')extra=`<h3>英国补充信息</h3><table>${row('签证类别',f.ukType)}${row('CAS号码',f.cas)}${row('英国住宿安排',f.ukAccommodation)}</table>`;
+  else if(f.visa==='uk')extra=`<h3>英国补充信息</h3><table>${row('签证类别',f.ukType)}${row('CAS号码',f.cas)}${row('英国住宿安排',f.ukAccommodation)}${row('出行日期城市',f.ukTrip)}${row('首次长期居留',f.ukFirstRes)}${row('父母信息',f.ukParents)}${row('英国/申根历史',f.ukHistory)}</table>`;
   const refusalTypeMap={'214b':'214(b) 移民倾向证明不足','221g':'221(g) 材料待补充',fraud:'材料真实性存疑',funds:'资金证明不足',other:'其他/不确定'};
   return `
 <h3>基础信息</h3><table>${row('姓名',f.name)}${row('电话',f.phone)}${row('邮箱',f.email)}${row('居留类型',{permanent:'长期居留',temporary:'临时居留',student:'学生居留',work:'工作居留',other:'其他'}[f.nieType])}${row('婚姻状况',maritalMap[f.marital])}</table>
@@ -576,7 +725,7 @@ td.k{width:130px;color:#5f6368;font-weight:600;white-space:nowrap}
 <p style="color:#5f6368;font-size:13px">提交时间：${f.submitted}</p>
 ${(f.missingList&&f.missingList.length)?`<div class="note">⚠️ 客户资料尚不完整，待补充：${f.missingList.join('、')}</div>`:''}
 ${buildInfoSections(f)}
-<div class="note">⚠️ 护照、身份证、签证照片等图片资料请查看本压缩包内「证件照片」文件夹，本文件仅为文字信息汇总，未包含图片。</div>
+<div class="note">⚠️ 护照、身份证、签证照片等图片资料请查看同一文件夹下的「证件照片」目录，本文件仅为文字信息汇总，未包含图片。${(f.skippedFiles&&f.skippedFiles.length)?`<br>网页传不上、客户需在微信另发：${f.skippedFiles.join('、')}`:''}</div>
 </body></html>`;
 }
 
@@ -587,7 +736,7 @@ async function dl(){
     return;
   }
   try{
-    const zip=new JSZip();const folder=zip.folder(`${formData.ref}_${formData.name}`);folder.file(`资料清单_${formData.name}.txt`,buildSummaryText());folder.file(`资料清单_${formData.name}.html`,buildReportHTML());const imgFolder=folder.folder('证件照片');for(const[key, files]of Object.entries(fileMap)){if(files&&files.length>0){const label=DOC_LABELS[key]||key;const sub=imgFolder.folder(label);for(let i=0;i<files.length;i++){const file=files[i];const ext=file.name.split('.').pop()||'jpg';sub.file(`${label}_${i+1}.${ext}`,file)}}}
+    const zip=new JSZip();const folder=zip.folder(`${formData.ref}_${formData.name}`);folder.file(`资料清单_${formData.name}.txt`,buildSummaryText());folder.file(`资料清单_${formData.name}.html`,buildReportHTML());const imgFolder=folder.folder('证件照片');for(const[key, list]of Object.entries(fileMap)){if(list&&list.length>0){const label=DOC_LABELS[key]||key;const sub=imgFolder.folder(label);list.forEach((e,i)=>{if(e.blob)sub.file(`${label}_${i+1}.${e.ext}`,e.blob)})}}
     const blob=await zip.generateAsync({type:'blob'});
     const filename=`${formData.ref}_${formData.name}.zip`;
     // 先准备好手动下载链接兜底（防止自动触发被浏览器/插件拦截，或iOS Safari不支持强制下载而跳转）
