@@ -83,6 +83,9 @@ select.in{padding-right:40px}
 .sc.on{display:block}
 @keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .hd2{display:none!important}
+.mf{margin:-8px 0 20px;border:1px solid var(--b);border-radius:var(--rs);background:#fafbfc}
+.mf summary{padding:12px 14px;font-size:13px;color:var(--p);font-weight:600;cursor:pointer}
+.mf>div{padding:4px 14px 2px}
 .sp{text-align:center;padding:40px 20px}
 .sp .si{width:80px;height:80px;background:linear-gradient(135deg,var(--s),#2e7d32);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:40px;color:#fff;animation:sc .5s cubic-bezier(.175,.885,.32,1.275)}
 @keyframes sc{from{transform:scale(0)}to{transform:scale(1)}}
@@ -112,8 +115,8 @@ select.in{padding-right:40px}
 <div class="hd"><div class="hd-c"><h1>🌍 签证资料收集系统</h1><p>请选择签证类型并填写资料，我们将协助您完成申请</p><div class="badge"><span id="mi" class="md md-of">离线模式</span><span>🔒</span>信息加密传输，仅用于签证申请</div></div></div>
 <div class="bd">
 <div class="wt" id="wt"><span>💡</span><span>微信里可以直接填写、拍照上传，提交后资料和照片会直接传给顾问，不用下载压缩包</span></div>
-<div class="pg" id="pb"><div class="pg-h"><span class="pg-t">填写进度</span><span class="pg-x" id="px">1 / 4</span></div><div class="pg-b"><div class="pg-f" id="pf"></div></div><div style="font-size:11px;color:var(--ts);margin-top:8px;line-height:1.5">📷 能拍照看清楚的信息，直接上传证件照片即可，不用再手动抄写一遍；标 <span style="color:var(--d)">*</span> 的是文字类必填项，如果暂时没有或不确定，也可以先跳过继续填写，不影响先提交，我们后续会联系您补充。</div></div>
-<div class="ht wa hd2" id="missingReminder"><span>💡</span><span id="missingReminderText"></span></div>
+<div class="pg" id="pb"><div class="pg-h"><span class="pg-t">填写进度</span><span class="pg-x" id="px">1 / 5</span></div><div class="pg-b"><div class="pg-f" id="pf"></div></div><div style="font-size:11px;color:var(--ts);margin-top:8px;line-height:1.5">📷 能拍照的都拍照，不用打字，我们从照片上读。手上没有的先跳过，不影响提交，之后再补。</div></div>
+<div class="ht wa hd2" id="missingReminder"><span>💡</span><span id="missingReminderText" style="white-space:pre-line"></span></div>
 <form id="vf" onsubmit="return false">
 <div class="sc on" data-s="1">
 <div class="ca"><div class="ca-t"><span class="ca-i">🌐</span>选择签证类型</div><div class="ca-s">不同签证需要的资料不同，后面只显示您需要的部分</div>
@@ -144,22 +147,18 @@ select.in{padding-right:40px}
 
 <div class="sc" data-s="3">
 <div id="cem" data-visa="usa usacn uk canada">
-<div class="ca"><div class="ca-t"><span class="ca-i">💼</span>职业信息</div><div class="ca-s">能拍照的证明可以代替填写</div>
+<div class="ca"><div class="ca-t"><span class="ca-i">💼</span>职业信息</div><div class="ca-s">选一项，再拍一张证明就行</div>
 <div class="fg"><label>就业类型<span class="rq">*</span></label><div class="rg"><div class="ri"><input type="radio" id="e1" name="et" value="employed" checked><label for="e1">受雇员工</label></div><div class="ri"><input type="radio" id="e2" name="et" value="self"><label for="e2">自雇/个体户</label></div><div class="ri"><input type="radio" id="e3" name="et" value="student"><label for="e3">学生</label></div><div class="ri"><input type="radio" id="e4" name="et" value="retired"><label for="e4">退休</label></div></div></div>
-<div class="fg"><label>职务/职业<span class="rq">*</span></label><input type="text" class="in" id="jobTitle" placeholder="例如：厨师、店长、销售经理" required></div>
+<div class="fg" id="jobFg"><label>平时做什么工作<span class="rq">*</span></label><input type="text" class="in" id="jobTitle" placeholder="几个字就行，例如：厨师、店长、自己开店" required></div>
 <div id="ef">
-<div class="fg"><label>单位名称<span class="op">选填</span></label><input type="text" class="in" id="wd_name" placeholder="例如：Restaurante Dragón de Oro S.L. / XX有限公司"></div>
-<div class="fg"><label>单位地址<span class="op">选填</span></label><textarea class="in" id="wd_addr" rows="2" placeholder="单位所在的详细地址"></textarea></div>
-<div class="fg"><label>单位联系人/电话<span class="op">选填</span></label><input type="text" class="in" id="wd_contact" placeholder="例如：老板 Juan / +34 600 111 222"></div>
-<div class="fg"><label>入职月年<span class="op">选填</span></label><input type="month" class="in" id="wd_since"></div>
+<div class="fg"><label>工资单或工作证明</label><div class="uz"><div class="ui">🧾</div><div class="ut">最近一张工资单（nómina）</div><div class="uh">没有就拍工作证明或劳动合同；单位名称、地址、入职时间、工资我们从上面读</div><div class="ubg"><label class="ubtn" for="p5c">📷 拍照</label><label class="ubtn ubtn2" for="p5l">🖼️ 相册/文件</label></div><input type="file" id="p5c" accept="image/*" capture="environment" class="hf"><input type="file" id="p5l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp5"></div></div>
+<details class="mf"><summary>没有工资单？点这里写一句</summary><div><div class="fg"><textarea class="in" id="wd_name" rows="2" placeholder="单位名称、地址、电话，知道多少写多少"></textarea></div></div></details>
 </div>
 <div id="sf" class="hd2">
-<div class="fg"><label>营业执照/税务证明<span class="op">选填</span></label><div class="uz"><div class="ui">📁</div><div class="ut">上传营业执照或税务证明</div><div class="uh">店名、地址、开业时间我们从证明上读取，不用另外填写</div><div class="ubg"><label class="ubtn" for="p4c">📷 拍照</label><label class="ubtn ubtn2" for="p4l">🖼️ 相册/文件</label></div><input type="file" id="p4c" accept="image/*" capture="environment" class="hf"><input type="file" id="p4l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp4"></div></div>
-<div class="fg"><label>月均收入（欧元）<span class="op">选填</span></label><input type="number" class="in" id="biz_income" placeholder="例如：3000"></div>
+<div class="fg"><label>营业执照或税务证明</label><div class="uz"><div class="ui">📁</div><div class="ut">上传营业执照或税务证明</div><div class="uh">营业执照、Alta、036/037、最近一次报税单，有哪张拍哪张；店名、地址、开业时间、收入我们从上面读</div><div class="ubg"><label class="ubtn" for="p4c">📷 拍照</label><label class="ubtn ubtn2" for="p4l">🖼️ 相册/文件</label></div><input type="file" id="p4c" accept="image/*" capture="environment" class="hf"><input type="file" id="p4l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp4"></div></div>
 </div>
 <div id="stf" class="hd2">
-<div class="fg"><label>学校名称<span class="op">选填</span></label><input type="text" class="in" id="school_name" placeholder="例如：Universidad de Valencia"></div>
-<div class="fg"><label>在读证明/学生证<span class="op">选填</span></label><div class="uz"><div class="ui">🎓</div><div class="ut">上传在读证明或学生证</div><div class="ubg"><label class="ubtn" for="p11c">📷 拍照</label><label class="ubtn ubtn2" for="p11l">🖼️ 相册/文件</label></div><input type="file" id="p11c" accept="image/*" capture="environment" class="hf"><input type="file" id="p11l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp11"></div></div>
+<div class="fg"><label>在读证明或学生证</label><div class="uz"><div class="ui">🎓</div><div class="ut">上传在读证明或学生证</div><div class="ubg"><label class="ubtn" for="p11c">📷 拍照</label><label class="ubtn ubtn2" for="p11l">🖼️ 相册/文件</label></div><input type="file" id="p11c" accept="image/*" capture="environment" class="hf"><input type="file" id="p11l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp11"></div></div>
 </div>
 </div>
 </div>
@@ -173,12 +172,11 @@ select.in{padding-right:40px}
 </div></div>
 </div>
 
-<div class="ca"><div class="ca-t"><span class="ca-i">🧑</span>受邀人（实际申请人）</div><div class="ca-s">填国内亲友本人的信息；姓名拼音、护照号、出生日期从护照照片上读取</div>
-<div class="fg"><label>受邀人姓名（中文）<span class="rq">*</span></label><input type="text" class="in" id="es_name" placeholder="例如：李四" required></div>
-<div class="fg"><label>与您的关系<span class="rq">*</span></label><input type="text" class="in" id="es_relation" placeholder="例如：父母、配偶、朋友" required></div>
-<div class="fg"><label>受邀人国内联系电话<span class="rq">*</span></label><input type="text" class="in" id="es_phone" placeholder="例如：+86 138 xxxx xxxx" required></div>
-<div class="fg"><label>受邀人国内住址<span class="op">选填</span></label><textarea class="in" id="es_addr" rows="2" placeholder="国内详细地址"></textarea></div>
+<div class="ca"><div class="ca-t"><span class="ca-i">🧑</span>受邀人（实际申请人）</div><div class="ca-s">拍国内亲友的护照和身份证；姓名、生日、住址我们从照片上读</div>
+<div class="fg"><label>受邀人和您的关系<span class="rq">*</span></label><div class="sw"><select class="in" id="es_relation" required><option value="">请选择</option><option>父母</option><option>配偶</option><option>配偶的父母</option><option>子女</option><option>兄弟姐妹</option><option>其他亲戚</option><option>朋友</option></select></div></div>
+<div class="fg"><label>受邀人国内联系电话<span class="rq">*</span></label><input type="tel" class="in" id="es_phone" placeholder="例如：+86 138 xxxx xxxx" required></div>
 <div class="fg"><label>受邀人护照首页<span class="rq">*</span></label><div class="uz"><div class="ui">🛂</div><div class="ut">上传受邀人护照首页</div><div class="uh">办邀请函要用护照上的信息</div><div class="ubg"><label class="ubtn" for="p9c">📷 拍照</label><label class="ubtn ubtn2" for="p9l">🖼️ 相册/文件</label></div><input type="file" id="p9c" accept="image/*" capture="environment" class="hf"><input type="file" id="p9l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp9"></div></div>
+<div class="fg"><label>受邀人身份证</label><div class="uz"><div class="ui">🪪</div><div class="ut">身份证正反面</div><div class="uh">国内住址从身份证上读</div><div class="ubg"><label class="ubtn" for="p10c">📷 拍照</label><label class="ubtn ubtn2" for="p10l">🖼️ 相册/文件</label></div><input type="file" id="p10c" accept="image/*" capture="environment" class="hf"><input type="file" id="p10l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp10"></div></div>
 </div>
 
 <div id="es_short">
@@ -193,7 +191,6 @@ select.in{padding-right:40px}
 
 <div id="es_long" class="hd2">
 <div class="ca"><div class="ca-t"><span class="ca-i">📋</span>非盈利居留材料</div><div class="ca-s">此类型流程较复杂，需受邀人本人在国内西班牙使领馆递交申请，以下先收集基本情况，后续顾问会一对一沟通协助</div>
-<div class="fg"><label>受邀人资金/收入证明情况<span class="rq">*</span></label><textarea class="in" id="nl_funds" rows="2" placeholder="存款金额、收入来源、退休金等大致情况" required></textarea></div>
 <div class="fg"><label>是否已有符合居留要求的医疗保险<span class="rq">*</span></label><div class="rg">
 <div class="ri"><input type="radio" id="nl_ins_yes" name="nlInsurance" value="yes"><label for="nl_ins_yes">已购买</label></div>
 <div class="ri"><input type="radio" id="nl_ins_no" name="nlInsurance" value="no" checked><label for="nl_ins_no">还没有，需要协助</label></div>
@@ -202,7 +199,7 @@ select.in{padding-right:40px}
 <div class="ri"><input type="radio" id="nl_pcc_yes" name="nlPcc" value="yes"><label for="nl_pcc_yes">已办理</label></div>
 <div class="ri"><input type="radio" id="nl_pcc_no" name="nlPcc" value="no" checked><label for="nl_pcc_no">还没有，需要协助</label></div>
 </div></div>
-<div class="fg"><label>相关材料上传<span class="op">选填</span></label><div class="uz"><div class="ui">📑</div><div class="ut">资金证明/保险单/无犯罪证明等，有多少传多少</div><div class="ubg"><label class="ubtn" for="p8c">📷 拍照</label><label class="ubtn ubtn2" for="p8l">🖼️ 相册/文件</label></div><input type="file" id="p8c" accept="image/*" capture="environment" class="hf"><input type="file" id="p8l" accept="image/*,.pdf" class="hf"></div><div class="pv hd2" id="pp8"></div></div></div>
+<div class="fg"><label>资金证明和其他材料</label><div class="uz"><div class="ui">📑</div><div class="ut">存款证明、退休金或收入流水、保险单、无犯罪证明</div><div class="uh">有多少传多少，不用写金额</div><div class="ubg"><label class="ubtn" for="p8c">📷 拍照</label><label class="ubtn ubtn2" for="p8l">🖼️ 相册/文件</label></div><input type="file" id="p8c" accept="image/*" capture="environment" class="hf"><input type="file" id="p8l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp8"></div></div></div>
 </div>
 </div>
 
@@ -220,7 +217,7 @@ select.in{padding-right:40px}
 <div id="uke" data-visa="uk">
 <div class="ca"><div class="ca-t"><span class="ca-i">🇬🇧</span>英国补充信息</div>
 <div class="fg"><label>签证类别<span class="rq">*</span></label><div class="sw"><select class="in" id="uk"><option value="standard">普通访客签证（旅游/探亲）</option><option value="student">学生签证</option><option value="work">工作签证</option><option value="business">商务访客</option></select></div></div>
-<div class="fg hd2" id="ukCasFg"><label>CAS 号码<span class="rq">*</span></label><input type="text" class="in" id="ca2" placeholder="学校录取后发的 CAS 号码" required><div class="ht if"><span>ℹ️</span><span>学生签证必须有 CAS，没有就不能递签；拿到 CAS 后 6 个月内要递交申请</span></div></div>
+<div class="hd2" id="ukCasFg"><div class="fg"><label>CAS 录取确认</label><div class="uz"><div class="ui">🎓</div><div class="ut">学校发的 CAS 邮件或 PDF</div><div class="uh">截图就行，编号我们从上面读；还没拿到先跳过，拿到后 6 个月内要递签</div><div class="ubg"><label class="ubtn" for="p20c">📷 拍照</label><label class="ubtn ubtn2" for="p20l">🖼️ 相册/文件</label></div><input type="file" id="p20c" accept="image/*" capture="environment" class="hf"><input type="file" id="p20l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp20"></div></div></div>
 <div class="fg"><label>银行流水（最近 3–6 个月）<span class="op">选填</span></label><div class="uz"><div class="ui">🏦</div><div class="ut">银行流水 PDF</div><div class="uh">网银下载 PDF 原件，不要截图；要有户名、IBAN 和余额</div><div class="ubg"><label class="ubtn" for="p14c">📷 拍照</label><label class="ubtn ubtn2" for="p14l">🖼️ 相册/文件</label></div><input type="file" id="p14c" accept="image/*" capture="environment" class="hf"><input type="file" id="p14l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp14"></div></div>
 <div class="fg"><label>报税表 Modelo 100 / 自雇税表<span class="op">选填</span></label><div class="uz"><div class="ui">🧾</div><div class="ut">最近一年报税表</div><div class="uh">夫妻各一份；自雇再加 Alta 或 Modelo 036/037</div><div class="ubg"><label class="ubtn" for="p16c">📷 拍照</label><label class="ubtn ubtn2" for="p16l">🖼️ 相册/文件</label></div><input type="file" id="p16c" accept="image/*" capture="environment" class="hf"><input type="file" id="p16l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp16"></div></div>
 <div class="fg"><label>结婚证、家庭簿、孩子出生证<span class="op">选填</span></label><div class="uz"><div class="ui">👨‍👩‍👧</div><div class="ut">夫妻或带孩子同行时才需要</div><div class="uh">每人填一份表，家庭共用的文件只传一次</div><div class="ubg"><label class="ubtn" for="p17c">📷 拍照</label><label class="ubtn ubtn2" for="p17l">🖼️ 相册/文件</label></div><input type="file" id="p17c" accept="image/*" capture="environment" class="hf"><input type="file" id="p17l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp17"></div></div></div>
@@ -231,37 +228,43 @@ select.in{padding-right:40px}
 <div class="ca" data-visa="es"><div class="ca-t"><span class="ca-i">✅</span>这一页不用填</div><div class="ca-s">邀请来西班牙不需要这些信息，直接点「下一步」</div></div>
 <div class="ca" data-visa="usa usacn uk canada">
   <div class="ca-t"><span class="ca-i">👪</span>家庭成员</div>
-  <div class="ca-s">填配偶和父母的姓名、出生日期；不方便打字可以直接上传他们的证件照片代替</div>
-  <div class="fg"><label>家庭成员证件照片<span class="op">选填</span></label><div class="uz"><div class="ui">👪</div><div class="ut">上传配偶/父母/子女的证件照片</div><div class="uh">可代替下面的姓名和出生日期</div><div class="ubg"><label class="ubtn" for="p12c">📷 拍照</label><label class="ubtn ubtn2" for="p12l">🖼️ 相册/文件</label></div><input type="file" id="p12c" accept="image/*" capture="environment" class="hf"><input type="file" id="p12l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp12"></div></div>
+  <div class="ca-s">拍配偶、父母的证件就行，不用打字</div>
+  <div class="fg"><label>配偶、父母的证件照片</label><div class="uz"><div class="ui">👪</div><div class="ut">一次选多张</div><div class="uh">护照、身份证、居留卡、户口本都行，能看清姓名和生日；带孩子的把孩子的也放进来</div><div class="ubg"><label class="ubtn" for="p12c">📷 拍照</label><label class="ubtn ubtn2" for="p12l">🖼️ 相册/文件</label></div><input type="file" id="p12c" accept="image/*" capture="environment" class="hf"><input type="file" id="p12l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp12"></div></div>
+  <details class="mf"><summary>没有证件照片？点这里填姓名和生日</summary><div>
   <div class="fg"><label>配偶姓名</label><input type="text" class="in" id="spouse_name" placeholder="没有可不填"></div>
   <div class="fg"><label>配偶出生日期</label><input type="date" class="in" id="spouse_dob"></div>
-  <div class="fg"><label><input type="checkbox" id="spouse_accompany"> 配偶同行</label></div>
   <div class="fg"><label>父亲姓名</label><input type="text" class="in" id="father_name" placeholder="如：张父"></div>
   <div class="fg"><label>父亲出生日期</label><input type="date" class="in" id="father_dob"></div>
   <div class="fg"><label>母亲姓名</label><input type="text" class="in" id="mother_name" placeholder="如：张母"></div>
   <div class="fg"><label>母亲出生日期</label><input type="date" class="in" id="mother_dob"></div>
   <div data-visa="uk canada">
-  <div class="fg"><label>子女1姓名</label><input type="text" class="in" id="child1_name" placeholder="没有可不填"></div>
-  <div class="fg"><label>子女1出生日期</label><input type="date" class="in" id="child1_dob"></div>
-  <div class="fg"><label><input type="checkbox" id="child1_accompany"> 子女1同行</label></div>
-  <div class="fg"><label>子女2姓名</label><input type="text" class="in" id="child2_name" placeholder="没有可不填"></div>
-  <div class="fg"><label>子女2出生日期</label><input type="date" class="in" id="child2_dob"></div>
-  <div class="fg"><label><input type="checkbox" id="child2_accompany"> 子女2同行</label></div>
+  <div class="fg"><label>第 1 个孩子姓名</label><input type="text" class="in" id="child1_name" placeholder="没有可不填"></div>
+  <div class="fg"><label>第 1 个孩子出生日期</label><input type="date" class="in" id="child1_dob"></div>
+  <div class="fg"><label>第 2 个孩子姓名</label><input type="text" class="in" id="child2_name" placeholder="没有可不填"></div>
+  <div class="fg"><label>第 2 个孩子出生日期</label><input type="date" class="in" id="child2_dob"></div>
+  </div></div></details>
+  <div class="fg"><label>谁和您一起去（没有就不勾）</label>
+  <div><label><input type="checkbox" id="spouse_accompany"> 配偶</label></div>
+  <div data-visa="uk canada"><label><input type="checkbox" id="child1_accompany"> 第 1 个孩子</label></div>
+  <div data-visa="uk canada"><label><input type="checkbox" id="child2_accompany"> 第 2 个孩子</label></div>
   </div>
 </div>
 
 <div class="ca" data-visa="usa usacn uk canada">
   <div class="ca-t"><span class="ca-i">🏠</span>住址与签证记录</div>
-  <div class="fg"><label>现居住详细地址<span class="rq">*</span></label><textarea class="in" id="home_address" rows="3" placeholder="现在长期住的详细地址" required></textarea></div>
-  <div class="fg"><label>是否曾获得过签证（发达国家）</label>
+  <div class="ht if" data-visa="usacn" style="margin-bottom:12px"><span>💡</span><span>现在住的地方和身份证上一样，这一栏直接跳过</span></div>
+  <div class="fg"><label>现在住的地址</label><div class="uz"><div class="ui">🏠</div><div class="ut">拍一张带地址的单据</div><div class="uh">水电费单、银行信、租房合同、Padrón 都行</div><div class="ubg"><label class="ubtn" for="p15c">📷 拍照</label><label class="ubtn ubtn2" for="p15l">🖼️ 相册/文件</label></div><input type="file" id="p15c" accept="image/*" capture="environment" class="hf"><input type="file" id="p15l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp15"></div></div>
+  <details class="mf"><summary>没有单据？点这里写地址</summary><div><div class="fg"><textarea class="in" id="home_address" rows="2" placeholder="街道、门牌、楼层、邮编、城市"></textarea></div></div></details>
+  <div class="fg"><label>以前拿到过欧美、日韩、澳新的签证吗？</label>
     <div class="rg"><div class="ri"><input type="radio" id="ever_no" name="everGranted" value="no" checked><label for="ever_no">否</label></div><div class="ri"><input type="radio" id="ever_yes" name="everGranted" value="yes"><label for="ever_yes">是</label></div></div>
   </div>
-  <div class="fg"><label>是否有过签证拒签记录？</label>
+  <div id="ever_div" class="hd2"><div class="fg"><label>旧签证页</label><div class="uz"><div class="ui">🛂</div><div class="ut">把签证页拍下来</div><div class="uh">旧护照里的也拍，不用写国家和日期</div><div class="ubg"><label class="ubtn" for="p19c">📷 拍照</label><label class="ubtn ubtn2" for="p19l">🖼️ 相册/文件</label></div><input type="file" id="p19c" accept="image/*" capture="environment" class="hf"><input type="file" id="p19l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp19"></div></div></div>
+  <div class="fg"><label>有没有被拒签过？</label>
     <div class="rg"><div class="ri"><input type="radio" id="refusal_no" name="refusal" value="no" checked><label for="refusal_no">否</label></div><div class="ri"><input type="radio" id="refusal_yes" name="refusal" value="yes"><label for="refusal_yes">是</label></div></div>
   </div>
   <div id="refusal_details_div" class="hd2">
-    <div class="fg"><label>拒签类型</label><div class="sw"><select class="in" id="refusalType"><option value="214b">214(b) 移民倾向证明不足</option><option value="221g">221(g) 材料待补充</option><option value="fraud">材料真实性存疑</option><option value="funds">资金证明不足</option><option value="other">其他/不确定</option></select></div></div>
-    <div class="fg"><label>拒签详情（请说明国家、日期、补充说明）</label><textarea class="in" id="refusal_details" rows="3" placeholder="例如：2022年美国B1/B2拒签"></textarea></div>
+    <div class="fg"><label>拒签信</label><div class="uz"><div class="ui">📄</div><div class="ut">拍下拒签信或拒签邮件</div><div class="uh">原因我们从信上读</div><div class="ubg"><label class="ubtn" for="p21c">📷 拍照</label><label class="ubtn ubtn2" for="p21l">🖼️ 相册/文件</label></div><input type="file" id="p21c" accept="image/*" capture="environment" class="hf"><input type="file" id="p21l" accept="image/*,.pdf" multiple class="hf"></div><div class="pv hd2" id="pp21"></div></div>
+    <div class="fg"><label>信找不到了，写一句<span class="op">选填</span></label><input type="text" class="in" id="refusal_details" placeholder="例如：2022 年美国旅游签"></div>
   </div>
 </div>
 
@@ -269,7 +272,7 @@ select.in{padding-right:40px}
 
 <div class="sc" data-s="5">
 <div class="ca"><div class="ca-t"><span class="ca-i">🔍</span>确认预览</div><div class="ca-s">请仔细核对以下信息，确认无误后再提交</div><div id="previewContent"></div></div>
-<div class="ht wa hd2" id="missingSummary" style="margin:-4px 0 16px"><span>📋</span><span id="missingSummaryText"></span></div>
+<div class="ht wa hd2" id="missingSummary" style="margin:-4px 0 16px"><span>📋</span><span id="missingSummaryText" style="white-space:pre-line"></span></div>
 <div class="ca" style="background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border:1px solid #c8e6c9;"><div class="fg" style="margin-bottom:0"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="cf" style="width:18px;height:18px;accent-color:var(--s)"><span style="font-size:14px">我已仔细核对以上全部信息，确认真实准确，理解虚假陈述可能导致签证拒签</span></label></div></div>
 </div>
 
@@ -292,9 +295,9 @@ const EXT_TYPE={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/w
 let fileSeq=0, skippedFiles=[], restoredCounts={}, upTasks=[], upFolder='', uploading=false, upMailSent=false;
 const pendingPreps=new Set();
 
-function updateModeIndicator(){const on=!!(C.key&&C.sid&&C.tid);const mi=document.getElementById('mi');mi.textContent=on?'自动邮件已配置':'离线模式';mi.className='md '+(on?'md-em':'md-of')}
+function updateModeIndicator(){const on=!!(C.key&&C.sid&&C.tid);const mi=document.getElementById('mi');mi.textContent=on?'在线提交':'离线模式';mi.className='md '+(on?'md-em':'md-of')}
 
-function sv(t,e){currentVisa=t;document.querySelectorAll('.vo').forEach(o=>o.classList.remove('on'));e.classList.add('on');e.querySelector('input').checked=true;updateVisa();autoSave()}
+function sv(t,e){currentVisa=t;document.querySelectorAll('.vo').forEach(o=>o.classList.remove('on'));e.classList.add('on');e.querySelector('input').checked=true;updateVisa();updateProgress();updateMissingReminder(step);autoSave()}
 const VISA_NAMES={usa:'美国（西班牙办理）',usacn:'美国（国内办理）',es:'邀请来西班牙',canada:'加拿大',uk:'英国'};
 // 按签证类型显示栏目：带 data-visa 的元素只在列出的类型下显示
 function updateVisa(){const us={d:'51mm × 51mm 白底近照（美国标准）',h:'白底、免冠、不戴眼镜'};const s={usa:us,usacn:us,es:{d:'35mm × 45mm 白底/浅灰底（申根标准）',h:'白底或浅灰底、正面免冠'},canada:{d:'35mm × 45mm 白底近照（加拿大标准）',h:'白底、正面、清晰露出五官'},uk:{d:'45mm × 35mm 白底近照（英国标准）',h:'白底、正面、无表情、不戴眼镜'}};document.getElementById('pd').textContent=s[currentVisa].d;document.getElementById('ph2').textContent=s[currentVisa].h;document.querySelectorAll('[data-visa]').forEach(el=>el.classList.toggle('hd2',!el.dataset.visa.split(' ').includes(currentVisa)));updateUkFields()}
@@ -348,9 +351,24 @@ function computeMissingInStep(s){
   if(s===2){
     ['p1','p2','p13','p3'].filter(k=>!document.getElementById(k+'l').closest('.hd2')).forEach(k=>{ if(!fileMap[k]||!fileMap[k].length) labels.push(uploadLabel(k)) });
   }
+  const has=k=>!!(fileMap[k]&&fileMap[k].length), val=id=>(document.getElementById(id)?.value||'').trim(), pick=n=>document.querySelector(`input[name="${n}"]:checked`)?.value;
   if(s===3 && currentVisa==='es'){
-    // 受邀人本人不是西班牙居留人士，短期申根（探亲/旅游）必须单独购买保险，纳入提醒清单；非盈利居留材料较特殊，标为选填不纳入
-    if(!fileMap['p9']||!fileMap['p9'].length) labels.push('受邀人护照首页'); // 办邀请函要用；保险单可以后补，不算缺件
+    if(!has('p9')) labels.push('受邀人护照首页'); // 办邀请函要用；保险单可以后补，不算缺件
+    if(!has('p10')) labels.push('受邀人身份证');
+    if(pick('esType')==='nonlucrative' && !has('p8')) labels.push('资金证明');
+  }
+  if(s===3 && currentVisa!=='es'){
+    const et=pick('et');
+    if(et==='employed' && !has('p5') && !val('wd_name')) labels.push('工资单或工作证明');
+    if(et==='self' && !has('p4')) labels.push('营业执照或税务证明');
+    if(et==='student' && !has('p11')) labels.push('在读证明或学生证');
+    if(currentVisa==='uk' && val('uk')==='student' && !has('p20')) labels.push('CAS 录取确认');
+  }
+  if(s===4 && currentVisa!=='es'){
+    if(!has('p12') && !['spouse_name','father_name','mother_name'].some(val)) labels.push('配偶、父母的证件照片');
+    if(currentVisa!=='usacn' && !has('p15') && !val('home_address')) labels.push('现在住的地址');
+    if(pick('everGranted')==='yes' && !has('p19')) labels.push('旧签证页');
+    if(pick('refusal')==='yes' && !has('p21') && !val('refusal_details')) labels.push('拒签信或一句说明');
   }
   return labels;
 }
@@ -361,12 +379,16 @@ function computeAllMissing(){
   return [...new Set(all)];
 }
 
+// 缺件时给备选：手上没有这一样，用什么代替（和 tools/签证规则.json 的“代替”一致）
+const ALT={'身份证正反面':'以前拍的照片，或户口本上本人那一页','NIE居留证正反面':'正在续的，拍旧卡和续居留的回执','签证照片':'去照相馆拍白底照，要电子版','工资单或工作证明':'劳动合同，或社保的工作记录（vida laboral）','营业执照或税务证明':'036/037、自雇登记、最近一期 130 或 303，有哪张拍哪张','在读证明或学生证':'注册单（matrícula）、学费单或学校发的邮件','配偶、父母的证件照片':'点开手填，写姓名和生日','现在住的地址':'拍水电费单、租房合同或银行信','旧签证页':'微信告诉我们去过哪些国家、哪一年','受邀人身份证':'户口本上本人那一页','资金证明':'存款证明、退休金或工资流水','CAS 录取确认':'还没拿到可以之后再补'};
+const missText=a=>a.map(x=>'· '+x+(ALT[x]?`（没有的话：${ALT[x]}）`:'')).join('\n');
+
 function updateMissingReminder(s){
   const box=document.getElementById('missingReminder'), txt=document.getElementById('missingReminderText');
   if(!box||!txt) return;
   const missing=computeMissingInStep(s);
   if(missing.length){
-    txt.textContent=`建议尽快补充：${missing.join('、')}（暂时没有可以先跳过，不影响先提交）`;
+    txt.textContent=`还差这几样，手上没有的先跳过，不影响提交：\n${missText(missing)}`;
     box.classList.remove('hd2');
   }else box.classList.add('hd2');
 }
@@ -375,6 +397,7 @@ function cs2(delta){
   try{
     if(delta>0 && !validateStep(step)) return;
     let newStep=step+delta;
+    if(currentVisa==='es'&&newStep===4)newStep+=delta; // 邀请来西班牙不需要家庭和住址信息
     if(newStep<1 || newStep>totalSteps){
       if(newStep>totalSteps){ if(confirm('请再次确认所有信息真实准确，确定提交吗？')) submitForm(); }
       return;
@@ -391,10 +414,12 @@ function cs2(delta){
   }
 }
 
-function updateProgress(){document.getElementById('pf').style.width=((step-1)/(totalSteps-1))*100+'%';document.getElementById('px').textContent=step+' / '+totalSteps}
+function updateProgress(){const es=currentVisa==='es', tot=es?4:totalSteps, cur=es&&step===5?4:step;document.getElementById('pf').style.width=((cur-1)/(tot-1))*100+'%';document.getElementById('px').textContent=cur+' / '+tot}
 function updateButtons(){document.getElementById('pb2').classList.toggle('hd2',step===1);document.getElementById('nb').innerHTML=step===totalSteps?'提交资料 ✓':'下一步 →'}
 
-document.querySelectorAll('input[name="et"]').forEach(r=>{r.addEventListener('change',function(){document.getElementById('ef').classList.toggle('hd2',this.value!=='employed');document.getElementById('sf').classList.toggle('hd2',this.value!=='self');document.getElementById('stf').classList.toggle('hd2',this.value!=='student');autoSave()})});
+document.querySelectorAll('input[name="et"]').forEach(r=>{r.addEventListener('change',function(){document.getElementById('ef').classList.toggle('hd2',this.value!=='employed');document.getElementById('sf').classList.toggle('hd2',this.value!=='self');document.getElementById('stf').classList.toggle('hd2',this.value!=='student');updateJobField();autoSave()})});
+// 学生、退休不用写做什么工作
+function updateJobField(){const v=document.querySelector('input[name="et"]:checked')?.value;document.getElementById('jobFg').classList.toggle('hd2',v==='student'||v==='retired')}
 
 function initUpload(camId, libId, previewId, key){const preview=document.getElementById(previewId);const cam=document.getElementById(camId);const lib=document.getElementById(libId);if(cam)cam.addEventListener('change',function(){handleFiles(this.files, preview, key);this.value=''});if(lib)lib.addEventListener('change',function(){handleFiles(this.files, preview, key);this.value=''})}
 
@@ -452,17 +477,22 @@ async function shrinkImage(file,type){
   }finally{URL.revokeObjectURL(url)}
 }
 
-initUpload('p1c','p1l','pp1','p1');initUpload('p2c','p2l','pp2','p2');initUpload('p3c','p3l','pp3','p3');initUpload('p4c','p4l','pp4','p4');initUpload('p6c','p6l','pp6','p6');initUpload('p8c','p8l','pp8','p8');initUpload('p9c','p9l','pp9','p9');initUpload('p11c','p11l','pp11','p11');initUpload('p12c','p12l','pp12','p12');initUpload('p13c','p13l','pp13','p13');initUpload('p14c','p14l','pp14','p14');initUpload('p16c','p16l','pp16','p16');initUpload('p17c','p17l','pp17','p17');
+initUpload('p1c','p1l','pp1','p1');initUpload('p2c','p2l','pp2','p2');initUpload('p3c','p3l','pp3','p3');initUpload('p4c','p4l','pp4','p4');initUpload('p5c','p5l','pp5','p5');initUpload('p6c','p6l','pp6','p6');initUpload('p8c','p8l','pp8','p8');initUpload('p9c','p9l','pp9','p9');initUpload('p10c','p10l','pp10','p10');initUpload('p11c','p11l','pp11','p11');initUpload('p12c','p12l','pp12','p12');initUpload('p13c','p13l','pp13','p13');initUpload('p14c','p14l','pp14','p14');initUpload('p15c','p15l','pp15','p15');initUpload('p16c','p16l','pp16','p16');initUpload('p17c','p17l','pp17','p17');initUpload('p19c','p19l','pp19','p19');initUpload('p20c','p20l','pp20','p20');initUpload('p21c','p21l','pp21','p21');
 
 function autoSave(){try{const data={visa:currentVisa, step:step};document.querySelectorAll('#vf input,#vf textarea,#vf select').forEach(el=>{if(el.type==='radio'){if(el.checked) data[el.name]=el.value}else if(el.type==='checkbox') data[el.id]=el.checked;else data[el.name||el.id]=el.value});localStorage.setItem('vc_d',JSON.stringify(data));localStorage.setItem('vc_t',new Date().toISOString());localStorage.setItem('vc_f',JSON.stringify(fileCounts()));const toast=document.getElementById('at');toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2000)}catch(err){console.error('autoSave error:',err)}}
 
 // 草稿只存文字；照片存不进 localStorage，只记每栏张数，恢复时提示重传（还没重传的栏保留原张数）
 function fileCounts(){const c={...restoredCounts};Object.keys(fileMap).forEach(k=>{if(fileMap[k].length)c[k]=fileMap[k].length});return c}
 function clearDraft(){['vc_d','vc_t','vc_f'].forEach(k=>localStorage.removeItem(k))}
-function loadDraft(){try{const draft=localStorage.getItem('vc_d');if(!draft)return;const data=JSON.parse(draft);const counts=JSON.parse(localStorage.getItem('vc_f')||'{}');const time=localStorage.getItem('vc_t');if(time&&(new Date()-new Date(time))/(1000*60*60*24)>7){clearDraft();return}if(confirm('检测到未提交的草稿，是否恢复？')){restoredCounts=counts;if(data.visa){currentVisa=data.visa;document.querySelectorAll('.vo').forEach(o=>{const val=o.querySelector('input').value===currentVisa;o.classList.toggle('on',val);o.querySelector('input').checked=val});updateVisa()}Object.keys(data).forEach(k=>{const el=document.querySelector(`[name="${k}"],#${k}`);if(el){if(el.type==='radio'){const radio=document.querySelector(`[name="${k}"][value="${data[k]}"]`);if(radio){radio.checked=true;radio.dispatchEvent(new Event('change'))}}else if(el.type==='checkbox')el.checked=data[k];else el.value=data[k]}});if(data.step){step=data.step;document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));document.querySelector(`.sc[data-s="${step}"]`).classList.add('on');updateProgress();updateButtons();if(step===5)renderPreview()}const lost=Object.entries(counts).filter(([,n])=>n>0).map(([k,n])=>`${(DOC_LABELS[k]||k).replace(/^\d+_/,'')}（${n} 个）`);if(lost.length)alert('草稿只保存了文字，以下栏目的照片/文件需要重新上传：\n'+lost.join('\n'))}}catch(e){console.error('loadDraft error:',e)}}
+function loadDraft(){try{const draft=localStorage.getItem('vc_d');if(!draft)return;const data=JSON.parse(draft);const counts=JSON.parse(localStorage.getItem('vc_f')||'{}');const time=localStorage.getItem('vc_t');if(time&&(new Date()-new Date(time))/(1000*60*60*24)>7){clearDraft();return}if(confirm('检测到未提交的草稿，是否恢复？')){restoredCounts=counts;if(data.visa){currentVisa=data.visa;document.querySelectorAll('.vo').forEach(o=>{const val=o.querySelector('input').value===currentVisa;o.classList.toggle('on',val);o.querySelector('input').checked=val});updateVisa()}Object.keys(data).forEach(k=>{const el=document.querySelector(`[name="${k}"],#${k}`);if(el){if(el.type==='radio'){const radio=document.querySelector(`[name="${k}"][value="${data[k]}"]`);if(radio){radio.checked=true;radio.dispatchEvent(new Event('change'))}}else if(el.type==='checkbox')el.checked=data[k];else el.value=data[k]}});openFilled();if(data.step){step=data.step;document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));document.querySelector(`.sc[data-s="${step}"]`).classList.add('on');updateProgress();updateButtons();if(step===5)renderPreview()}const lost=Object.entries(counts).filter(([,n])=>n>0).map(([k,n])=>`${(DOC_LABELS[k]||k).replace(/^\d+_/,'')}（${n} 个）`);if(lost.length)alert('草稿只保存了文字，以下栏目的照片/文件需要重新上传：\n'+lost.join('\n'))}}catch(e){console.error('loadDraft error:',e)}}
 
 document.querySelectorAll('input,textarea,select').forEach(el=>{el.addEventListener('input',debounce(autoSave,1000));el.addEventListener('change',autoSave)});
 function debounce(fn,delay){let timer;return(...args)=>{clearTimeout(timer);timer=setTimeout(()=>fn(...args),delay)}}
+
+// 拿过签证 → 拍旧签证页
+document.querySelectorAll('input[name="everGranted"]').forEach(r=>{r.addEventListener('change',function(){document.getElementById('ever_div').classList.toggle('hd2',this.value!=='yes')})});
+// 恢复草稿后，手填过内容的折叠块自动展开
+function openFilled(){document.querySelectorAll('details.mf').forEach(d=>{if(Array.from(d.querySelectorAll('input,textarea')).some(e=>e.value.trim()))d.open=true})}
 
 // 拒签历史切换
 document.querySelectorAll('input[name="refusal"]').forEach(r => {
@@ -476,15 +506,13 @@ function collectFormData(){
     visa:currentVisa,
     name:document.getElementById('cn').value, phone:document.getElementById('ph').value, email:document.getElementById('em').value, marital:document.getElementById('marital')?.value||'',
     employment:document.querySelector('input[name="et"]:checked')?.value||'', jobTitle:document.getElementById('jobTitle')?.value||'',
-    wd_name:document.getElementById('wd_name')?.value||'', wd_addr:document.getElementById('wd_addr')?.value||'', wd_contact:document.getElementById('wd_contact')?.value||'', wd_since:document.getElementById('wd_since')?.value||'',
-    biz_income:document.getElementById('biz_income')?.value||'',
-    school_name:document.getElementById('school_name')?.value||'',
+    wd_name:document.getElementById('wd_name')?.value||'',
     esType:document.querySelector('input[name="esType"]:checked')?.value||'family',
-    es_name:document.getElementById('es_name')?.value||'', es_relation:document.getElementById('es_relation')?.value||'', es_phone:document.getElementById('es_phone')?.value||'', es_addr:document.getElementById('es_addr')?.value||'',
+    es_relation:document.getElementById('es_relation')?.value||'', es_phone:document.getElementById('es_phone')?.value||'',
     inviteLetter:document.querySelector('input[name="inviteLetter"]:checked')?.value||'no',
-    nl_funds:document.getElementById('nl_funds')?.value||'', nlInsurance:document.querySelector('input[name="nlInsurance"]:checked')?.value||'no', nlPcc:document.querySelector('input[name="nlPcc"]:checked')?.value||'no',
+    nlInsurance:document.querySelector('input[name="nlInsurance"]:checked')?.value||'no', nlPcc:document.querySelector('input[name="nlPcc"]:checked')?.value||'no',
     uci:document.getElementById('uc')?.value||'', canadaPurpose:document.getElementById('cp')?.value||'', canadaContact:document.getElementById('cc')?.value||'',
-    ukType:document.getElementById('uk')?.value||'', cas:document.getElementById('ca2')?.value||'',
+    ukType:document.getElementById('uk')?.value||'',
     spouse_name:document.getElementById('spouse_name').value, spouse_dob:document.getElementById('spouse_dob').value, spouse_accompany:document.getElementById('spouse_accompany').checked,
     father_name:document.getElementById('father_name').value, father_dob:document.getElementById('father_dob').value, father_accompany:!!document.getElementById('father_accompany')?.checked,
     mother_name:document.getElementById('mother_name').value, mother_dob:document.getElementById('mother_dob').value, mother_accompany:!!document.getElementById('mother_accompany')?.checked,
@@ -492,7 +520,7 @@ function collectFormData(){
     child2_name:document.getElementById('child2_name').value, child2_dob:document.getElementById('child2_dob').value, child2_accompany:document.getElementById('child2_accompany').checked,
     home_address:document.getElementById('home_address').value,
     everGranted:document.querySelector('input[name="everGranted"]:checked')?.value||'no',
-    refusal:document.querySelector('input[name="refusal"]:checked')?.value||'no', refusalType:document.getElementById('refusalType')?.value||'', refusal_details:document.getElementById('refusal_details').value
+    refusal:document.querySelector('input[name="refusal"]:checked')?.value||'no', refusal_details:document.getElementById('refusal_details').value
   };
 }
 
@@ -501,7 +529,7 @@ function renderPreview(){
   const missing=computeAllMissing();
   const box=document.getElementById('missingSummary'), txt=document.getElementById('missingSummaryText');
   if(missing.length){
-    txt.textContent=`以下信息/材料还没有完善：${missing.join('、')}。可以先提交，我们会尽快联系您补充，不影响您先把能填的部分交上来。`;
+    txt.textContent=`还差这几样，可以先提交，之后微信补：\n${missText(missing)}`;
     box.classList.remove('hd2');
   }else box.classList.add('hd2');
 }
@@ -587,13 +615,15 @@ function buildSummaryText(){const f=formData;const visaName=VISA_NAMES[f.visa]||
 const maritalMap={single:'未婚',married:'已婚',divorced:'离异',widowed:'丧偶'};
 const empName={employed:'受雇员工',self:'自雇/个体户',student:'学生',retired:'退休'}[f.employment]||f.employment;
 let workInfo='';
-if(f.employment==='self')workInfo=`月均收入：${f.biz_income||'无'}（店铺信息见营业执照照片）`;
-else if(f.employment==='student')workInfo=`学校名称：${f.school_name||'无'}`;
-else workInfo=`单位名称：${f.wd_name||'无'}\n单位地址：${f.wd_addr||'无'}　单位联系人/电话：${f.wd_contact||'无'}\n入职月年：${f.wd_since||'无'}`;
-let t=`【签证资料提交通知】\n编号：${f.ref}　签证类型：${visaName}　提交时间：${f.submitted}\n${(f.missingList&&f.missingList.length)?`\n⚠️ 客户资料尚不完整，待补充：${f.missingList.join('、')}\n`:''}\n— 基础信息 —\n姓名：${f.name||'未填写'}\n电话：${f.phone}　邮箱：${f.email}\n婚姻状况：${maritalMap[f.marital]||'无'}\n\n— 职业信息 —\n就业类型：${empName}　职务/职业：${f.jobTitle||'无'}\n${workInfo}\n\n— 家庭信息 —\n配偶：${f.spouse_name||'无'} ${f.spouse_dob||''} ${f.spouse_accompany?'（同行）':''}\n父亲：${f.father_name||'无'} ${f.father_dob||''} ${f.father_accompany?'（同行）':''}\n母亲：${f.mother_name||'无'} ${f.mother_dob||''} ${f.mother_accompany?'（同行）':''}\n子女1：${f.child1_name||'无'} ${f.child1_dob||''} ${f.child1_accompany?'（同行）':''}\n子女2：${f.child2_name||'无'} ${f.child2_dob||''} ${f.child2_accompany?'（同行）':''}\n\n— 住址与背景 —\n现住址：${f.home_address||'未填'}\n曾获签证：${f.everGranted==='yes'?'是':'否'}\n拒签记录：${f.refusal==='yes'?(({'214b':'214(b) 移民倾向证明不足','221g':'221(g) 材料待补充',fraud:'材料真实性存疑',funds:'资金证明不足',other:'其他/不确定'})[f.refusalType]||'')+'；'+f.refusal_details:'无'}\n\n📁 护照/身份证/照片等图片资料见同一文件夹下的「证件照片」目录。${(f.skippedFiles&&f.skippedFiles.length)?`\n⚠️ 网页传不上、客户需在微信另发：${f.skippedFiles.join('、')}`:''}`;
-if(f.visa==='es')t+=`\n\n— ${f.esType==='nonlucrative'?'非盈利居留':'探亲/旅游'}（受邀人：${f.es_name}，与邀请人关系：${f.es_relation}）—\n受邀人国内电话：${f.es_phone}　国内住址：${f.es_addr||'无'}\n受邀人护照：见证件照片`+(f.esType==='nonlucrative'?`\n资金/收入证明情况：${f.nl_funds||'无'}\n是否已有符合要求的医疗保险：${f.nlInsurance==='yes'?'已购买':'还没有，需协助'}\n是否已有无犯罪记录证明：${f.nlPcc==='yes'?'已办理':'还没有，需协助'}`:`\n邀请函是否已在当地警局办理：${f.inviteLetter==='yes'?'已办理':'未办理，需协助'}`);
+if(f.employment==='self')workInfo=`店铺和收入：${pt('p4')||'无'}`;
+else if(f.employment==='student')workInfo=`学校：${pt('p11')||'无'}`;
+else if(f.employment==='employed')workInfo=`单位和工资：${pt('p5',f.wd_name)||'无'}`;
+const refusalText=f.refusal==='yes'?(pt('p21',f.refusal_details)||'有，未说明'):'无', everText=f.everGranted==='yes'?('是；'+(pt('p19')||'未传旧签证页')):'否';
+const mainInfo=f.visa==='es'?'':`\n— 职业信息 —\n就业类型：${empName}　职务/职业：${f.jobTitle||'无'}\n${workInfo}\n\n— 家庭信息 —\n证件照片：${pt('p12')||'无'}\n配偶：${f.spouse_name||'无'} ${f.spouse_dob||''} ${f.spouse_accompany?'（同行）':''}\n父亲：${f.father_name||'无'} ${f.father_dob||''}\n母亲：${f.mother_name||'无'} ${f.mother_dob||''}\n子女1：${f.child1_name||'无'} ${f.child1_dob||''} ${f.child1_accompany?'（同行）':''}\n子女2：${f.child2_name||'无'} ${f.child2_dob||''} ${f.child2_accompany?'（同行）':''}\n\n— 住址与背景 —\n现住址：${pt('p15',f.home_address)||(f.visa==='usacn'?'同身份证':'未填')}\n曾获签证：${everText}\n拒签记录：${refusalText}\n`;
+let t=`【签证资料提交通知】\n编号：${f.ref}　签证类型：${visaName}　提交时间：${f.submitted}\n${(f.missingList&&f.missingList.length)?`\n⚠️ 客户资料尚不完整，待补充：${f.missingList.join('、')}\n`:''}\n— 基础信息 —\n姓名：${f.name||'未填写'}\n电话：${f.phone}　邮箱：${f.email}\n婚姻状况：${maritalMap[f.marital]||'无'}\n${mainInfo}\n📁 护照/身份证/照片等图片资料见同一文件夹下的「证件照片」目录。${(f.skippedFiles&&f.skippedFiles.length)?`\n⚠️ 网页传不上、客户需在微信另发：${f.skippedFiles.join('、')}`:''}`;
+if(f.visa==='es')t+=`\n\n— ${f.esType==='nonlucrative'?'非盈利居留':'探亲/旅游'}（与邀请人关系：${f.es_relation||'未填'}）—\n受邀人国内电话：${f.es_phone||'未填'}\n受邀人护照：${pt('p9')||'未传'}\n受邀人身份证（住址）：${pt('p10')||'未传'}`+(f.esType==='nonlucrative'?`\n资金证明等材料：${pt('p8')||'未传'}\n是否已有符合要求的医疗保险：${f.nlInsurance==='yes'?'已购买':'还没有，需协助'}\n是否已有无犯罪记录证明：${f.nlPcc==='yes'?'已办理':'还没有，需协助'}`:`\n邀请函是否已在当地警局办理：${f.inviteLetter==='yes'?'已办理':'未办理，需协助'}`);
 if(f.visa==='canada')t+=`\n\n— 加拿大补充 —\nUCI：${f.uci||'无'}　目的：${f.canadaPurpose}\n联系人：${f.canadaContact||'无'}`;
-if(f.visa==='uk')t+=`\n\n— 英国补充 —\n类别：${f.ukType}${f.ukType==='student'?'　CAS：'+(f.cas||'无'):''}`;
+if(f.visa==='uk')t+=`\n\n— 英国补充 —\n类别：${f.ukType}${f.ukType==='student'?'　CAS：'+(pt('p20')||'无'):''}`;
 return t}
 
 // 邮件只发编号、姓名、签证类型、缺件、上传结果；护照号、电话等完整资料只在私有桶里
@@ -625,35 +655,35 @@ async function sendNotifyEmail(result){
   }
 }
 
-const DOC_LABELS={p1:'01_护照首页',p2:'02_身份证正反面',p3:'03_签证照片',p4:'04_营业执照或税务证明',p6:'06_保险单',p7:'07_肺结核检测证书',p8:'08_非盈利居留材料',p9:'09_受邀人证件照片',p11:'11_在读证明或学生证',p12:'12_家庭成员证件照片',p13:'13_NIE居留证正反面',p14:'14_银行流水PDF',p15:'15_居民登记Padron',p16:'16_报税表和自雇证明',p17:'17_结婚证家庭簿出生证',p18:'18_孩子在读证明'};
+const DOC_LABELS={p1:'01_护照首页',p2:'02_身份证正反面',p3:'03_签证照片',p4:'04_营业执照或税务证明',p5:'05_工资单或工作证明',p6:'06_保险单',p7:'07_肺结核检测证书',p8:'08_非盈利居留材料',p9:'09_受邀人证件照片',p10:'10_受邀人身份证',p11:'11_在读证明或学生证',p12:'12_家庭成员证件照片',p13:'13_NIE居留证正反面',p14:'14_银行流水PDF',p15:'15_住址证明',p16:'16_报税表和自雇证明',p17:'17_结婚证家庭簿出生证',p18:'18_孩子在读证明',p19:'19_旧签证页',p20:'20_CAS录取确认',p21:'21_拒签信'};
+// 一项资料可能拍了照、也可能手填：两样都写出来
+function pt(key,text){const n=(fileMap[key]||[]).length;return [n?`见照片「${shortLabel(key)}」${n} 个`:'',(text||'').trim()].filter(Boolean).join('；')}
 function V(x){return (x&&String(x).trim())?x:'未填写'}
 
 function buildInfoSections(f){
   const visaName=VISA_NAMES[f.visa]||f.visa;
   const row=(k,v)=>`<tr><td class="k">${k}</td><td class="v">${V(v)}</td></tr>`;
-  const fam=(n,d,a)=>[V(n), d||'', a?'（同行）':''].filter(Boolean).join(' ');
+  const fam=(n,d,a)=>[n||(a?'':'未填写'), d||'', a?'（同行）':''].filter(Boolean).join(' ');
+  const famRow=(k,n,d,a,opt)=>(n||a||!(opt||pt('p12')))?row(k,fam(n,d,a)):'';
   const maritalMap={single:'未婚',married:'已婚',divorced:'离异',widowed:'丧偶'};
   const empName={employed:'受雇员工',self:'自雇/个体户',student:'学生',retired:'退休'}[f.employment]||f.employment;
   let workRows='';
-  if(f.employment==='self')workRows=`${row('营业执照/税务证明','见证件照片')}${row('月均收入',f.biz_income)}`;
-  else if(f.employment==='student')workRows=`${row('学校名称',f.school_name)}`;
-  else workRows=`${row('单位名称',f.wd_name)}${row('单位地址',f.wd_addr)}${row('单位联系人/电话',f.wd_contact)}${row('入职月年',f.wd_since)}`;
+  if(f.employment==='self')workRows=row('店铺和收入',pt('p4'));
+  else if(f.employment==='student')workRows=row('学校',pt('p11'));
+  else if(f.employment==='employed')workRows=row('单位和工资',pt('p5',f.wd_name));
+  const job=['student','retired'].includes(f.employment)?'':row('做什么工作',f.jobTitle);
   let extra='';
-  if(f.visa==='es')extra=`<h3>受邀人（实际申请人）</h3><table>${row('姓名',f.es_name)}${row('与邀请人关系',f.es_relation)}${row('国内联系电话',f.es_phone)}${row('国内住址',f.es_addr)}</table>`+(f.esType==='nonlucrative'?`<h3>非盈利居留材料</h3><table>${row('资金/收入证明情况',f.nl_funds)}${row('是否已有符合要求的保险',f.nlInsurance==='yes'?'已购买':'还没有，需协助')}${row('是否已有无犯罪记录证明',f.nlPcc==='yes'?'已办理':'还没有，需协助')}</table>`:`<h3>邀请信息</h3><table>${row('邀请函是否已办理',f.inviteLetter==='yes'?'已办理':'未办理，需协助')}</table>`);
+  if(f.visa==='es')extra=`<h3>受邀人（实际申请人）</h3><table>${row('与邀请人关系',f.es_relation)}${row('国内联系电话',f.es_phone)}${row('护照',pt('p9'))}${row('身份证（住址）',pt('p10'))}</table>`+(f.esType==='nonlucrative'?`<h3>非盈利居留材料</h3><table>${row('资金证明等材料',pt('p8'))}${row('是否已有符合要求的保险',f.nlInsurance==='yes'?'已购买':'还没有，需协助')}${row('是否已有无犯罪记录证明',f.nlPcc==='yes'?'已办理':'还没有，需协助')}</table>`:`<h3>邀请信息</h3><table>${row('邀请函是否已办理',f.inviteLetter==='yes'?'已办理':'未办理，需协助')}</table>`);
   else if(f.visa==='canada')extra=`<h3>加拿大补充信息</h3><table>${row('UCI号码',f.uci)}${row('旅行目的',f.canadaPurpose)}${row('邀请人/联系人',f.canadaContact)}</table>`;
-  else if(f.visa==='uk')extra=`<h3>英国补充信息</h3><table>${row('签证类别',f.ukType)}${f.ukType==='student'?row('CAS号码',f.cas):''}</table>`;
-  const refusalTypeMap={'214b':'214(b) 移民倾向证明不足','221g':'221(g) 材料待补充',fraud:'材料真实性存疑',funds:'资金证明不足',other:'其他/不确定'};
+  else if(f.visa==='uk')extra=`<h3>英国补充信息</h3><table>${row('签证类别',f.ukType)}${f.ukType==='student'?row('CAS 录取确认',pt('p20')):''}</table>`;
   return `
 <h3>基础信息</h3><table>${row('姓名',f.name)}${row('电话',f.phone)}${row('邮箱',f.email)}${row('婚姻状况',maritalMap[f.marital])}</table>
-<h3>职业信息</h3><table>${row('就业类型',empName)}${row('职务/职业',f.jobTitle)}${workRows}</table>
+${f.visa==='es'?'':`<h3>职业信息</h3><table>${row('就业类型',empName)}${job}${workRows}</table>
 <h3>配偶及直系亲属</h3><table>
-${row('配偶',fam(f.spouse_name,f.spouse_dob,f.spouse_accompany))}
-${row('父亲',fam(f.father_name,f.father_dob,f.father_accompany))}
-${row('母亲',fam(f.mother_name,f.mother_dob,f.mother_accompany))}
-${row('子女1',fam(f.child1_name,f.child1_dob,f.child1_accompany))}
-${row('子女2',fam(f.child2_name,f.child2_dob,f.child2_accompany))}
+${row('证件照片',pt('p12'))}
+${famRow('配偶',f.spouse_name,f.spouse_dob,f.spouse_accompany)}${famRow('父亲',f.father_name,f.father_dob)}${famRow('母亲',f.mother_name,f.mother_dob)}${famRow('第 1 个孩子',f.child1_name,f.child1_dob,f.child1_accompany,true)}${famRow('第 2 个孩子',f.child2_name,f.child2_dob,f.child2_accompany,true)}
 </table>
-<h3>住址与背景</h3><table>${row('现住址',f.home_address)}${row('曾获签证',f.everGranted==='yes'?'是':'否')}${row('拒签记录',f.refusal==='yes'?((refusalTypeMap[f.refusalType]||'')+'；'+f.refusal_details):'无')}</table>
+<h3>住址与背景</h3><table>${row('现住址',pt('p15',f.home_address)||(f.visa==='usacn'?'同身份证':''))}${row('曾获签证',f.everGranted==='yes'?('是；'+(pt('p19')||'未传旧签证页')):'否')}${row('拒签记录',f.refusal==='yes'?(pt('p21',f.refusal_details)||'有，未说明'):'无')}</table>`}
 ${extra}`;
 }
 
